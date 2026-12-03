@@ -59,11 +59,17 @@ jobs:
     runs-on: ubuntu-latest
     container: ghcr.io/elementary/docker:stable
     steps:
+      # Ubuntu's mirrors and elementary's Launchpad PPA answer the odd fetch with
+      # a 503 or a partial index: run 47152421325 failed on a PPA .deb that
+      # returned 503, and 46244587223 found no curl after a partial update.
+      # apt backs off exponentially between retries, so 10 covers a few minutes.
+      - name: Retry apt fetches
+        run: echo 'Acquire::Retries "10";' > /etc/apt/apt.conf.d/80-retries
       - name: Wait for Pages to serve this InRelease
         env:
           WANT: ${{ needs.publish.outputs.inrelease }}
         run: |
-          apt-get update -qq && apt-get install -y -qq curl ca-certificates >/dev/null
+          apt-get update -qq --error-on=any && apt-get install -y -qq curl ca-certificates >/dev/null
           for i in $(seq 60); do
             got=$(curl -fsSL "https://arsfeld.github.io/pantheon-extras/dists/noble/InRelease?$i" | sha256sum | cut -d' ' -f1) || true
             [ "$got" = "$WANT" ] && exit 0
