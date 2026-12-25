@@ -30,8 +30,8 @@ fingerprint `4D10 1C42 0595 DC60 79F4 E577 0D5C 3479 3F4F 06A7`.
 ## How it works
 
 Each source repo builds its `.deb`s in elementary's OS 8 container and publishes
-them as a GitHub Release. `.github/workflows/publish.yml` runs hourly (or
-`gh workflow run publish -R arsfeld/pantheon-extras`):
+them as a GitHub Release. `.github/workflows/publish.yml` runs every Monday (to
+publish a new build sooner, `gh workflow run publish -R arsfeld/pantheon-extras`):
 
 1. `publish.sh` downloads any `.deb` from those releases that the pool on
    `gh-pages` lacks, keeps the newest three versions of each package, and
