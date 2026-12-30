@@ -369,6 +369,36 @@ Description: Control Center for Pantheon's top bar
  show. Wingpanel loads indicators at startup, so log out and back in after
  installing.
 
+Package: pantheon-power
+Architecture: amd64
+Version: 8.0.2+git20261230194550.13d28932
+Priority: optional
+Section: x11
+Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
+Installed-Size: 1123
+Provides: wingpanel-indicator-power (= 8.0.2+git20261230194550.13d28932)
+Depends: dconf-gsettings-backend | gsettings-backend, libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgee-0.8-2 (>= 0.8.3), libglib2.0-0t64 (>= 2.79.0), libgranite6 (>= 6.0.0), libgtk-3-0t64 (>= 3.21.5), libnotify4 (>= 0.7.0), libpango-1.0-0 (>= 1.37.2), libpangocairo-1.0-0 (>= 1.14.0), libudev1 (>= 183), libwingpanel3
+Recommends: gnome-power-manager, upower
+Conflicts: wingpanel-indicator-power
+Replaces: wingpanel-indicator-power
+Enhances: wingpanel
+Filename: pool/main/nixos/pantheon-power_8.0.2+git20261230194550.13d28932_amd64.deb
+Size: 179886
+MD5sum: 30f59ad518e621d684d1551294dd2448
+SHA1: 5f6f05ecd5711552fbadce8cae492d9cc1314fce
+SHA256: 8bcc93414cda1bd6687979858c100f8c0561c149777739bed48e3074c8a7301a
+SHA512: 6c65051dac2841adfc1fdc03391851d883d72d9662c6590c6d77abc8a8d28cf633fefa7d00f0eef57b138d948dd9112d25c26399b82bd8eba567f83e01e1a169
+Homepage: https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power
+Description: power indicator for Pantheon's top bar, with statistics
+ elementary's battery indicator with what macOS' Stats shows added to it: the
+ watts in use now and over the last hour, the power and temperature of the
+ processor and graphics card, fans, the busiest apps, and the battery's health
+ and charge cycles. The watts can also stand next to the battery icon.
+ .
+ It replaces elementary's own wingpanel-indicator-power. What the computer does
+ not report, it does not show. Wingpanel loads indicators at startup, so log
+ out and back in after installing.
+
 Package: wingpanel-indicator-control-center
 Architecture: amd64
 Version: 0.1.0+git20261230190739.4acb82eb

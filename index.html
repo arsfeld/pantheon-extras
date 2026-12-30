@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pantheon-extras</title>
-<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, a Control Center in the top bar, and elementary Terminal on Ghostty's terminal engine.">
+<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, a Control Center in the top bar, power statistics behind the battery icon, and elementary Terminal on Ghostty's terminal engine.">
 <meta name="color-scheme" content="light dark">
 <style>
   /* elementary's palette: https://elementary.io/brand#color */
@@ -185,6 +185,7 @@
       <a href="#dock">Dock</a>
       <a href="#tiling">Tiling</a>
       <a class="optional" href="#control-center">Control Center</a>
+      <a class="optional" href="#power">Power</a>
       <a href="#terminal">Terminal</a>
       <a href="#install">Install</a>
       <a class="optional" href="https://github.com/arsfeld/pantheon-extras">Source</a>
@@ -312,6 +313,26 @@ Super+Shift+F       float</code></pre>
     </div>
   </section>
 
+  <section id="power">
+    <div class="wrap">
+      <div class="feature wide">
+        <div class="text">
+          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-power</span><span class="version" data-pkg="pantheon-power"></span></div>
+          <h2>Power</h2>
+          <p style="margin-top:16px">What the Stats app shows on macOS, behind elementary's own battery icon: the watts in use now
+            and over the last hour, the power and temperature of the processor and graphics card, fans,
+            the busiest apps, and the battery's health and charge cycles. The watts can also stay in the top bar.</p>
+          <p>Nothing is measured while it is closed, so it costs no battery, and what the computer does not report,
+            it does not show. Replaces wingpanel-indicator-power.</p>
+        </div>
+        <figure>
+          <div class="shot"><img src="screenshots/power.webp" width="800" height="639" loading="lazy"
+            alt="The battery popover in light and dark style: a graph of the last hour's power, then sections for sensors, the busiest apps and the battery."></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="terminal">
     <div class="wrap">
       <div class="section-head">
@@ -373,13 +394,14 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
         <div class="step">
           <div>
             <h3>Install packages</h3>
-            <p>The dock, tiling and Control Center take effect at your next login.</p>
+            <p>The dock, tiling, Control Center and Power take effect at your next login.</p>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="pkgs">Copy</button></div>
 <pre id="pkgs"><span class="p">$ </span>sudo apt install pantheon-dock
 <span class="p">$ </span>sudo apt install pantheon-paper
 <span class="p">$ </span>sudo apt install pantheon-terminal-ghostty
-<span class="p">$ </span>sudo apt install pantheon-control-center</pre>
+<span class="p">$ </span>sudo apt install pantheon-control-center
+<span class="p">$ </span>sudo apt install pantheon-power</pre>
             </div>
           </div>
         </div>
@@ -389,7 +411,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             <p>Installing elementary's packages again replaces these. Removing pantheon-paper puts Pantheon's keys back.</p>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="back">Copy</button></div>
-<pre id="back"><span class="p">$ </span>sudo apt install io.elementary.dock io.elementary.terminal
+<pre id="back"><span class="p">$ </span>sudo apt install io.elementary.dock io.elementary.terminal wingpanel-indicator-power
 <span class="p">$ </span>sudo apt remove pantheon-paper pantheon-control-center</pre>
             </div>
           </div>
@@ -409,6 +431,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             (<a href="https://github.com/arsfeld/elementary-dock">elementary-dock</a>,
             <a href="https://github.com/arsfeld/pantheon-paper">pantheon-paper</a>,
             <a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">pantheon-control-center</a>,
+            <a href="https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power">pantheon-power</a>,
             <a href="https://github.com/arsfeld/elementary-terminal">elementary-terminal</a>,
             <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>). Each publish is test-installed
             in a clean container.</p>
