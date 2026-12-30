@@ -11,6 +11,8 @@ An apt repository for elementary OS 8 (noble, amd64), served at
   (branch `libghostty-gtk`): elementary Terminal on libghostty. Replaces `io.elementary.terminal`.
 - `pantheon-control-center`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center):
   a Control Center in the top bar, after macOS' and GNOME's. Takes the place of elementary's Quick Settings icon.
+- `pantheon-power`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power):
+  elementary's battery indicator with power use, sensors, the busiest apps and battery health. Replaces `wingpanel-indicator-power`.
 - `libghostty-gtk-1-0` and `libghostty-gtk-dev`, from [arsfeld/libghostty-gtk](https://github.com/arsfeld/libghostty-gtk):
   the GTK 4 terminal widget Terminal uses.
 

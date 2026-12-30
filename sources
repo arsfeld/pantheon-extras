@@ -1,6 +1,9 @@
-# Repos whose latest GitHub Release's .debs go into the apt repo.
+# Repos whose latest GitHub Release's .debs go into the apt repo. A word after
+# the repo takes the newest release whose tag starts with it instead, for a
+# repo that releases more than one package.
 arsfeld/libghostty-gtk
 arsfeld/elementary-terminal
 arsfeld/elementary-dock
 arsfeld/pantheon-paper
-arsfeld/nixos
+arsfeld/nixos control-center/
+arsfeld/nixos power/

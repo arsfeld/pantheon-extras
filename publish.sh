@@ -1,6 +1,6 @@
 #!/bin/sh
 # Rebuilds the apt repo in $1 (a gh-pages checkout) from the latest release
-# of every repo in ./sources, and signs it with the key in $GNUPGHOME.
+# of every line in ./sources, and signs it with the key in $GNUPGHOME.
 #
 # The .debs under pool/ are the repo's only state: every index is
 # regenerated from them (apt-ftparchive), so there is no database to keep.
@@ -13,19 +13,26 @@ here=$(cd "$(dirname "$0")" && pwd)
 keep=3 # versions of each package kept, for `apt install pkg=<version>`
 changed=${FORCE:-0}
 
-grep -v '^#' "$here/sources" | while read -r repo; do
+grep -v '^#' "$here/sources" | while read -r repo prefix; do
   [ -n "$repo" ] || continue
   dir="$site/pool/main/${repo#*/}"
   mkdir -p "$dir"
   # A repo with no release yet contributes nothing, rather than failing.
-  debs=$(gh release view --repo "$repo" --json assets \
+  # Without a prefix the tag stays empty, which gh takes as the latest release.
+  tag=
+  if [ -n "$prefix" ]; then
+    tag=$(gh release list --repo "$repo" --limit 100 --json tagName,publishedAt \
+      --jq "map(select(.tagName | startswith(\"$prefix\"))) | sort_by(.publishedAt) | last | .tagName // empty")
+    [ -n "$tag" ] || { echo "no release yet: $repo $prefix"; continue; }
+  fi
+  debs=$(gh release view $tag --repo "$repo" --json assets \
     --jq '.assets[] | select(.name | endswith(".deb")) | .name' 2>/dev/null) ||
     { echo "no release yet: $repo"; continue; }
   printf '%s\n' "$debs" | while read -r deb; do
     [ -n "$deb" ] || continue
     [ -e "$dir/$deb" ] && continue
     echo "new: $repo $deb"
-    gh release download --repo "$repo" --pattern "$deb" --dir "$dir"
+    gh release download $tag --repo "$repo" --pattern "$deb" --dir "$dir"
   done
 done
 
@@ -65,7 +72,7 @@ apt-ftparchive \
   -o APT::FTPArchive::Release::Codename=noble \
   -o APT::FTPArchive::Release::Architectures=amd64 \
   -o APT::FTPArchive::Release::Components=main \
-  -o "APT::FTPArchive::Release::Description=The elementary dock with extras, PaperWM-style tiling, a Control Center and elementary Terminal on libghostty-gtk, for elementary OS 8" \
+  -o "APT::FTPArchive::Release::Description=The elementary dock with extras, PaperWM-style tiling, a Control Center, power statistics and elementary Terminal on libghostty-gtk, for elementary OS 8" \
   release dists/noble > dists/noble/Release.new
 mv dists/noble/Release.new dists/noble/Release
 rm -f dists/noble/InRelease dists/noble/Release.gpg

@@ -103,6 +103,8 @@ jobs:
           apt-get install -y pantheon-dock
           apt-get install -y pantheon-paper
           apt-get install -y pantheon-control-center
+          apt-get install -y wingpanel-indicator-power
+          apt-get install -y pantheon-power
       - name: Check the result
         run: |
           set -x
@@ -136,3 +138,12 @@ jobs:
           indicator=/usr/lib/x86_64-linux-gnu/wingpanel/libcontrol-center-indicator.so
           test -f "$indicator"
           if ldd "$indicator" | grep 'not found'; then exit 1; fi
+          # The power indicator, in place of elementary's, with the settings it adds.
+          if dpkg -s wingpanel-indicator-power 2>/dev/null | grep -q '^Status: install ok installed'; then
+            echo "elementary's power indicator is still installed" >&2; exit 1
+          fi
+          dpkg -s pantheon-power | grep -q '^Status: install ok installed'
+          indicator=/usr/lib/x86_64-linux-gnu/wingpanel/libpower.so
+          test -f "$indicator"
+          if ldd "$indicator" | grep 'not found'; then exit 1; fi
+          gsettings list-keys io.elementary.desktop.wingpanel.power | grep -qx show-power
