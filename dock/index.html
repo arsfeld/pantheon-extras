@@ -29,8 +29,18 @@
       <p class="lead">elementary's own dock, with what it lacks: icons that grow under the pointer, a grid of all your apps, and folders that fan open.</p>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s dock</pre>
+        <pre>sudo apt install pantheon-dock</pre>
       </div>
+      <details class="first">
+        <summary>First time? Add the repository before that</summary>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+      </details>
       <p class="package">Package <code>pantheon-dock</code><span data-version="pantheon-dock"></span></p>
     </div>
   </section>

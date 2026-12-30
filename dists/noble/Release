@@ -1,28 +1,28 @@
 Architectures: amd64
 Codename: noble
 Components: main
-Date: Wed, 30 Dec 2026 22:03:20 +0000
+Date: Wed, 30 Dec 2026 22:35:02 +0000
 Description: The elementary dock with extras, PaperWM-style tiling, a Control Center, a launcher with clipboard history, power and system statistics and elementary Terminal on libghostty-gtk, for elementary OS 8
 Label: pantheon-extras
 Origin: arsfeld
 Suite: noble
 MD5Sum:
- 01e2e2071ba21f2725e1ce1045fd7fd0             2126 Release
+ b150c7fc7d5eaab4a26453af0389b0ba             2126 Release
  00f3cbbf4349b73b7d8af2da77665e6e            41398 main/binary-amd64/Packages
  48c481de144c9866e77f4d6e0d7dd704             9085 main/binary-amd64/Packages.gz
  005fb655cf92b9518016b00fc563a9ce             8192 main/binary-amd64/Packages.xz
 SHA1:
- 1d82c58846ae04701091ffc4c3f80a54faac7fc7             2126 Release
+ cb6d4a1378c98a12835afa0af5472d853697da68             2126 Release
  e0810eb2a3c69ea577d6cf90a012d5c3fc471043            41398 main/binary-amd64/Packages
  bff007df7c339d45cc9ae2bceac19d8dee88f9c6             9085 main/binary-amd64/Packages.gz
  8586cc8f00611bdeaae63eca44be6252c470181c             8192 main/binary-amd64/Packages.xz
 SHA256:
- a50166c7f2dcffbe15dd6da1beffb31907b540bb155a92ed44b34ff5cfea7d1b             2126 Release
+ af5ac41ee670428c9d1768cf040d661fdabade9b2c5906cb7e9267aceed01ff8             2126 Release
  7d22e02dd4aae1576e4df6aca4bbcea96bdb977e4b775cb3f66d5d2488870430            41398 main/binary-amd64/Packages
  1ca6ea4c809fdb3c4d80049c83492608432a5532e45a753771609216657d8bcc             9085 main/binary-amd64/Packages.gz
  dd770bd9d3e2f7b9c8a7223fbe4929c1d4180e23e3d3dca31e78f03f6b21aa76             8192 main/binary-amd64/Packages.xz
 SHA512:
- 4ec76f53795ad1f2b3ce458de1dbb9a6427e05693732f48e0595bc7604cbc6f871b9885201efac2d7e9f5993e7e5fe99ead29435d87b45bd96832435029c6bd0             2126 Release
+ be3ef18854fe1e4a37f8876010909e1f17b411d39fa8548dcd14849afd5d22c7de53f066f53ca285348bcd113206433d34a948ad39c3b75133729a2359748ebe             2126 Release
  cc84748f7085c87fdb10072bd69457533b02cd42e7ad7b316d140f146b265b185d7181e07124ebdd60b0fd49a55d2877e12d2df37b9ba2f26d8b3d4c5b728662            41398 main/binary-amd64/Packages
  02b42e62ed42b26e12f30b95ec857062e2c6340fa5d0019edd177c817ed4145fe1174404330ac3b171a267a8ab6d0329df0e99aeeca77e3e0fcff68ebc528686             9085 main/binary-amd64/Packages.gz
  1567735c980043ce4e5357343caa7069fab32b05c3e97d457b7c1c214987a1d53e7a0fb31ffd16c211748bc8a95b62085f31a38a5716f7725e7cad67b2453b44             8192 main/binary-amd64/Packages.xz

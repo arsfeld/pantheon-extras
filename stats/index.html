@@ -29,8 +29,18 @@
       <p class="lead">See what your computer is doing without opening an app: live processor, memory and network in the top bar, after <a href="https://github.com/exelban/stats">Stats</a> for macOS.</p>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s stats</pre>
+        <pre>sudo apt install pantheon-stats</pre>
       </div>
+      <details class="first">
+        <summary>First time? Add the repository before that</summary>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+      </details>
       <p class="package">Package <code>pantheon-stats</code><span data-version="pantheon-stats"></span></p>
     </div>
   </section>

@@ -9,13 +9,18 @@ function followOldLink() {
 followOldLink();
 addEventListener("hashchange", followOldLink);
 
-// The command names what is picked. With nothing picked, the installer asks.
+// Both ways to install name what is picked.
 var picks = document.querySelector(".picks");
 if (picks) {
-  var command = document.getElementById("command"), bare = command.textContent;
+  var packages = document.getElementById("packages"), script = document.getElementById("script");
+  var scriptAlone = script.textContent.replace(/ -s .*/, "");
   var update = function () {
-    var names = Array.from(picks.querySelectorAll(":checked")).map(function (box) { return " " + box.value; });
-    command.textContent = bare + (names.length ? " -s" + names.join("") : "");
+    var picked = Array.from(picks.querySelectorAll(":checked"));
+    packages.textContent = picked.length
+      ? "sudo apt install " + picked.map(function (box) { return box.dataset.package; }).join(" ")
+      : "# Nothing is picked";
+    // With no names, the script asks.
+    script.textContent = scriptAlone + (picked.length ? " -s " + picked.map(function (box) { return box.value; }).join(" ") : "");
   };
   picks.addEventListener("change", update);
   update(); // a browser may restore the boxes on reload

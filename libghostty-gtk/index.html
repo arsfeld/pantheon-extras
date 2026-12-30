@@ -29,8 +29,18 @@
       <p class="lead">For developers: libghostty-gtk is the widget inside <a href="../terminal/">Ghostty Terminal</a>. Use it to put a terminal in your own GTK 4 app.</p>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s libghostty-gtk-dev</pre>
+        <pre>sudo apt install libghostty-gtk-dev</pre>
       </div>
+      <details class="first">
+        <summary>First time? Add the repository before that</summary>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+      </details>
       <p class="package">Package <code>libghostty-gtk-dev</code><span data-version="libghostty-gtk-dev"></span></p>
     </div>
   </section>
