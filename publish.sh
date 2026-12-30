@@ -32,7 +32,9 @@ done
 # Newest $keep versions of each package; older ones leave the pool.
 for deb in "$site"/pool/main/*/*.deb; do
   [ -e "$deb" ] || continue
-  printf '%s %s %s\n' "$(dpkg-deb -f "$deb" Package)" "$(dpkg-deb -f "$deb" Version)" "$deb"
+  # -0: sort -V ignores what looks like a file extension, such as a version's
+  # ".d13dfefc", and then sorted the newest build as the oldest.
+  printf '%s %s-0 %s\n' "$(dpkg-deb -f "$deb" Package)" "$(dpkg-deb -f "$deb" Version)" "$deb"
 done | sort -k1,1 -k2,2V | awk -v keep=$keep '
   { pkg[NR] = $1; file[NR] = $3; count[$1]++ }
   END { for (i = 1; i <= NR; i++) if (seen[pkg[i]]++ < count[pkg[i]] - keep) print file[i] }
