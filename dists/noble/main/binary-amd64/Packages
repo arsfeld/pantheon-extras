@@ -399,6 +399,36 @@ Description: power indicator for Pantheon's top bar, with statistics
  not report, it does not show. Wingpanel loads indicators at startup, so log
  out and back in after installing.
 
+Package: pantheon-power
+Architecture: amd64
+Version: 8.0.2+git20261230210113.6c00de1c
+Priority: optional
+Section: x11
+Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
+Installed-Size: 1127
+Provides: wingpanel-indicator-power (= 8.0.2+git20261230210113.6c00de1c)
+Depends: dconf-gsettings-backend | gsettings-backend, libc6 (>= 2.4), libcairo2 (>= 1.2.4), libgee-0.8-2 (>= 0.8.3), libglib2.0-0t64 (>= 2.79.0), libgranite6 (>= 6.0.0), libgtk-3-0t64 (>= 3.21.5), libnotify4 (>= 0.7.0), libpango-1.0-0 (>= 1.37.2), libpangocairo-1.0-0 (>= 1.14.0), libudev1 (>= 183), libwingpanel3
+Recommends: gnome-power-manager, upower
+Conflicts: wingpanel-indicator-power
+Replaces: wingpanel-indicator-power
+Enhances: wingpanel
+Filename: pool/main/nixos/pantheon-power_8.0.2+git20261230210113.6c00de1c_amd64.deb
+Size: 180406
+MD5sum: e5d9d8314ca47911b62706da8ac68ad3
+SHA1: e94dab9097291f91aa1088eb74c4922e8424360c
+SHA256: 36a5f7cf11bbac6176ad5c64e6c0729a45ae057c582390510871b20b8d5a8d4e
+SHA512: 499b0e4018b8f3ae1da1326d0233c213702282b05a31e5563ec382db807447065f21f5a6022bf9e94bdfe64ef36513bf1a6b2637c567294e1e496310e28f7045
+Homepage: https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power
+Description: power indicator for Pantheon's top bar, with statistics
+ elementary's battery indicator with what macOS' Stats shows added to it: the
+ watts in use now and over the last hour, the power and temperature of the
+ processor and graphics card, fans, the busiest apps, and the battery's health
+ and charge cycles. The watts can also stand next to the battery icon.
+ .
+ It replaces elementary's own wingpanel-indicator-power. What the computer does
+ not report, it does not show. Wingpanel loads indicators at startup, so log
+ out and back in after installing.
+
 Package: pantheon-stats
 Architecture: amd64
 Version: 0.1.0+git20261230201931.57e884e2
@@ -413,6 +443,30 @@ MD5sum: 8cc9d041b1a69de1a1724370f3999ff4
 SHA1: a81dba0c703e1e5ffc07377112832c47f8a2e278
 SHA256: 78acfb5343d827da04f74a443b431fe7f433aa82c766541e17e0fa222193c632
 SHA512: 18c1aa9414a265f4817507b20d9170daeb0f6108fd76846b76bab7af46c317075ffa1dc208e894d629a0fdba3d235213ecc19fedc7f3ecfb6859b2b993aad85a
+Homepage: https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats
+Description: system statistics in Pantheon's top bar
+ The processor, memory and network in the top bar, after macOS' Stats. Each is
+ shown with the widgets you choose, such as a number, a chart, bars or a ring,
+ and opens a popover with its history, details and the busiest or largest apps.
+ The Stats app shows the same at full size and is where to choose.
+ .
+ Wingpanel loads indicators at startup, so log out and back in after
+ installing.
+
+Package: pantheon-stats
+Architecture: amd64
+Version: 0.1.0+git20261230210113.6c00de1c
+Priority: optional
+Section: x11
+Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
+Installed-Size: 357
+Depends: io.elementary.wingpanel, dconf-gsettings-backend | gsettings-backend, libc6 (>= 2.34), libcairo2 (>= 1.2.4), libglib2.0-0t64 (>= 2.44.0), libgranite7 (>= 7.8.0), libgtk-3-0t64 (>= 3.16.2), libgtk-4-1 (>= 4.9.2), libpango-1.0-0 (>= 1.37.2), libpangocairo-1.0-0 (>= 1.14.0), libwingpanel3
+Filename: pool/main/nixos/pantheon-stats_0.1.0+git20261230210113.6c00de1c_amd64.deb
+Size: 92250
+MD5sum: 55c7da3e3ba649e19900f8ff914cc757
+SHA1: ac508d1744778b88ac04205b0b9b977268c559d3
+SHA256: 39204e753fca04d881a4c49677fc511d62f06a98e1378e412fd5b451df922b38
+SHA512: c3c91c4986acaf92fa5cc8bcaa9092263dfd7f3fe22e0443664dfeea9c7412b0f48de721bfbce9dba138d0f7fe76cb7dc1955c656952b6aa2befcad9b4c346ab
 Homepage: https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats
 Description: system statistics in Pantheon's top bar
  The processor, memory and network in the top bar, after macOS' Stats. Each is
