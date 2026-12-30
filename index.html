@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pantheon-extras</title>
-<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, a Control Center in the top bar, power and system statistics, and elementary Terminal on Ghostty's terminal engine.">
+<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, a Control Center in the top bar, a launcher with clipboard history, power and system statistics, and elementary Terminal on Ghostty's terminal engine.">
 <meta name="color-scheme" content="light dark">
 <style>
   /* elementary's palette: https://elementary.io/brand#color */
@@ -186,6 +186,7 @@
       <a href="#tiling">Tiling</a>
       <a class="optional" href="#control-center">Control Center</a>
       <a class="optional" href="#power">Power</a>
+      <a class="optional" href="#search">Search</a>
       <a class="optional" href="#stats">Stats</a>
       <a href="#terminal">Terminal</a>
       <a href="#install">Install</a>
@@ -334,6 +335,27 @@ Super+Shift+F       float</code></pre>
     </div>
   </section>
 
+  <section id="search" class="alt">
+    <div class="wrap">
+      <div class="feature wide">
+        <div class="text">
+          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-search</span><span class="version" data-pkg="pantheon-search"></span></div>
+          <h2>Search</h2>
+          <p style="margin-top:16px">One window for apps, open windows, files, sums and conversions, settings and session actions,
+            after macOS' Spotlight. A tap of <kbd>Super</kbd> opens it. <kbd>Super</kbd>+<kbd>V</kbd> opens the clipboard
+            history, with text, links, colors, images and files, and Enter pastes into the app you were in.</p>
+          <p>The history is kept in memory only, for 8 hours unless you choose otherwise, and leaves out what a password
+            manager marks as secret. Search takes the place of elementary's Applications menu, which comes back when
+            the package is removed.</p>
+        </div>
+        <figure>
+          <div class="shot"><img src="screenshots/search.webp" width="800" height="620" loading="lazy"
+            alt="The clipboard history: a list of copied text, a file, an image, a color and a link, with a preview of the selected image."></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="stats">
     <div class="wrap">
       <div class="feature wide">
@@ -415,7 +437,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
         <div class="step">
           <div>
             <h3>Install packages</h3>
-            <p>The dock, tiling, Control Center, Power and Stats take effect at your next login.</p>
+            <p>The dock, tiling, Control Center, Power, Search and Stats take effect at your next login.</p>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="pkgs">Copy</button></div>
 <pre id="pkgs"><span class="p">$ </span>sudo apt install pantheon-dock
@@ -423,6 +445,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
 <span class="p">$ </span>sudo apt install pantheon-terminal-ghostty
 <span class="p">$ </span>sudo apt install pantheon-control-center
 <span class="p">$ </span>sudo apt install pantheon-power
+<span class="p">$ </span>sudo apt install pantheon-search
 <span class="p">$ </span>sudo apt install pantheon-stats</pre>
             </div>
           </div>
@@ -434,7 +457,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="back">Copy</button></div>
 <pre id="back"><span class="p">$ </span>sudo apt install io.elementary.dock io.elementary.terminal wingpanel-indicator-power
-<span class="p">$ </span>sudo apt remove pantheon-paper pantheon-control-center pantheon-stats</pre>
+<span class="p">$ </span>sudo apt remove pantheon-paper pantheon-control-center pantheon-search pantheon-stats</pre>
             </div>
           </div>
         </div>
@@ -454,6 +477,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             <a href="https://github.com/arsfeld/pantheon-paper">pantheon-paper</a>,
             <a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">pantheon-control-center</a>,
             <a href="https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power">pantheon-power</a>,
+            <a href="https://github.com/arsfeld/nixos/tree/master/packages/pantheon-search">pantheon-search</a>,
             <a href="https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats">pantheon-stats</a>,
             <a href="https://github.com/arsfeld/elementary-terminal">elementary-terminal</a>,
             <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>). Each publish is test-installed
