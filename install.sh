@@ -10,12 +10,12 @@ url=https://arsfeld.github.io/pantheon-extras
 key=/usr/share/keyrings/pantheon-extras.gpg
 list=/etc/apt/sources.list.d/pantheon-extras.list
 
-extras='dock            the dock, with folder stacks and zoom
-tiling          windows in a strip that scrolls
-control-center  the quick switches in one popover
-power           power use, sensors and battery health
-search          a launcher with clipboard history
-stats           processor, memory and network in the top bar
+extras='dock            the dock, plus icon zoom, an apps grid and folder stacks
+tiling          windows in a strip that scrolls, like PaperWM
+control-center  Wi-Fi, Bluetooth, sound and more in one popover
+power           the battery icon, plus watts, temperatures and health
+search          apps, files and sums in one window, plus clipboard history
+stats           live processor, memory and network in the top bar
 terminal        elementary Terminal on the Ghostty engine'
 
 fail() { echo "$*" >&2; exit 1; }
