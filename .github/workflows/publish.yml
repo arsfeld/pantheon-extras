@@ -105,6 +105,7 @@ jobs:
           apt-get install -y pantheon-control-center
           apt-get install -y wingpanel-indicator-power
           apt-get install -y pantheon-power
+          apt-get install -y pantheon-stats
       - name: Check the result
         run: |
           set -x
@@ -147,3 +148,11 @@ jobs:
           test -f "$indicator"
           if ldd "$indicator" | grep 'not found'; then exit 1; fi
           gsettings list-keys io.elementary.desktop.wingpanel.power | grep -qx show-power
+          # Stats: a plugin for each module, the library they share, the app and its settings.
+          for file in /usr/lib/x86_64-linux-gnu/wingpanel/libstats-processor.so \
+            /usr/lib/x86_64-linux-gnu/wingpanel/libstats-memory.so /usr/lib/x86_64-linux-gnu/wingpanel/libstats-network.so \
+            /usr/lib/x86_64-linux-gnu/pantheon-stats/libpantheon-stats-panel.so /usr/bin/io.github.arsfeld.stats; do
+            test -f "$file"
+            if ldd "$file" | grep 'not found'; then exit 1; fi
+          done
+          gsettings list-keys io.github.arsfeld.stats.processor | grep -qx widgets

@@ -14,6 +14,9 @@ An apt repository for elementary OS 8 (noble, amd64), served at
 - `pantheon-power`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power):
   elementary's battery indicator with power use, sensors, the busiest apps and battery health,
   after [Stats](https://github.com/exelban/stats) for macOS. Replaces `wingpanel-indicator-power`.
+- `pantheon-stats`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats):
+  the processor, memory and network in the top bar, with the widgets you choose in its app, after
+  [Stats](https://github.com/exelban/stats) for macOS.
 - `libghostty-gtk-1-0` and `libghostty-gtk-dev`, from [arsfeld/libghostty-gtk](https://github.com/arsfeld/libghostty-gtk):
   the GTK 4 terminal widget Terminal uses.
 
