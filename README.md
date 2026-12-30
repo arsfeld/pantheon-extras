@@ -64,7 +64,7 @@ from the repo's `Packages` index, so they need no edit for a new build.
 
 Plain files, no build step. `site/index.html` is the collection and the installer's picker, and
 each extra has its own page, `site/<name>/index.html`. To add one: its page, an icon in
-`site/icons/`, its card and its checkbox in `site/index.html`, its line and package name in
+`site/icons/` (elementary style: thin darker edge, light line inside it, soft shadow), its card and its checkbox in `site/index.html`, its line and package name in
 `site/install.sh`, and the `verify` job. A card's `id` sends links from the old one-page site,
 such as `#search`, to its page.
 
