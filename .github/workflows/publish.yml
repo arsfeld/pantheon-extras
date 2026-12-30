@@ -106,6 +106,7 @@ jobs:
           apt-get install -y wingpanel-indicator-power
           apt-get install -y pantheon-power
           apt-get install -y pantheon-stats
+          apt-get install -y pantheon-search
       - name: Check the result
         run: |
           set -x
@@ -156,3 +157,11 @@ jobs:
             if ldd "$file" | grep 'not found'; then exit 1; fi
           done
           gsettings list-keys io.github.arsfeld.stats.processor | grep -qx widgets
+          # Search: the button, the service, started at login, and Gala's shortcut for it.
+          for file in /usr/lib/x86_64-linux-gnu/wingpanel/libsearch-indicator.so \
+            /usr/libexec/io.github.arsfeld.search /usr/bin/pantheon-search; do
+            test -f "$file"
+            if ldd "$file" | grep 'not found'; then exit 1; fi
+          done
+          test -L /etc/systemd/user/graphical-session.target.wants/pantheon-search.service
+          test "$(XDG_CURRENT_DESKTOP=Pantheon gsettings get io.elementary.desktop.wm.behavior overlay-action)" = "'pantheon-search toggle'"

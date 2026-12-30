@@ -17,6 +17,9 @@ An apt repository for elementary OS 8 (noble, amd64), served at
 - `pantheon-stats`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats):
   the processor, memory and network in the top bar, with the widgets you choose in its app, after
   [Stats](https://github.com/exelban/stats) for macOS.
+- `pantheon-search`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/packages/pantheon-search):
+  a launcher with clipboard history, after macOS' Spotlight. Takes the place of elementary's Applications
+  menu. A tap of Super opens it, and Super+V the clipboard history.
 - `libghostty-gtk-1-0` and `libghostty-gtk-dev`, from [arsfeld/libghostty-gtk](https://github.com/arsfeld/libghostty-gtk):
   the GTK 4 terminal widget Terminal uses.
 

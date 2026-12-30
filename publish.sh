@@ -72,7 +72,7 @@ apt-ftparchive \
   -o APT::FTPArchive::Release::Codename=noble \
   -o APT::FTPArchive::Release::Architectures=amd64 \
   -o APT::FTPArchive::Release::Components=main \
-  -o "APT::FTPArchive::Release::Description=The elementary dock with extras, PaperWM-style tiling, a Control Center, power and system statistics and elementary Terminal on libghostty-gtk, for elementary OS 8" \
+  -o "APT::FTPArchive::Release::Description=The elementary dock with extras, PaperWM-style tiling, a Control Center, a launcher with clipboard history, power and system statistics and elementary Terminal on libghostty-gtk, for elementary OS 8" \
   release dists/noble > dists/noble/Release.new
 mv dists/noble/Release.new dists/noble/Release
 rm -f dists/noble/InRelease dists/noble/Release.gpg
