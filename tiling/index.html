@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiling · pantheon-extras</title>
+<meta name="description" content="PaperWM-style scrolling tiling for elementary OS 8, as a plugin for its window manager.">
+<link rel="icon" type="image/svg+xml" href="../icons/tiling.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
+    <nav>
+      <a href="../">All extras</a>
+      <a href="../#install">Install</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <img src="../icons/tiling.svg" width="144" height="144" alt="">
+      <h1>Tiling</h1>
+      <p class="lead">Windows stand side by side in a strip that scrolls to the one you are using, after PaperWM. The dock, the top bar and multitasking view stay as they are.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s tiling</pre>
+      </div>
+      <p class="package">Package <code>pantheon-paper</code><span data-version="pantheon-paper"></span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="features">
+        <div class="feature">
+          <figure>
+            <div class="shot"><svg class="strip" viewBox="0 0 960 420" role="img" aria-label="A screen with three columns of windows. The strip slides left to bring the next column into view.">
+              <style>
+                .strip .columns { animation: pan 9s cubic-bezier(.6, 0, .2, 1) infinite; }
+                @keyframes pan { 0%, 28% { transform: none; } 40%, 78% { transform: translateX(-424px); } 90%, 100% { transform: none; } }
+                @media (prefers-reduced-motion: reduce) { .strip .columns { animation: none; } }
+              </style>
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a56de2"/><stop offset="1" stop-color="#3689e6"/></linearGradient>
+                <g id="controls" fill="none" stroke="#8b95a3" stroke-width="2.500" stroke-linecap="round"><path d="M16 14l8 8m0-8l-8 8"/></g>
+              </defs>
+              <rect width="960" height="420" fill="url(#sky)"/>
+              <g class="columns">
+                <g transform="translate(24 44)"><rect width="400" height="352" rx="10" fill="#fff" stroke="#3689e6" stroke-width="4"/><use href="#controls"/>
+                  <g fill="#d4d4d4"><rect x="28" y="64" width="210" height="16" rx="8" fill="#8cd5ff"/><rect x="28" y="100" width="340" height="10" rx="5"/><rect x="28" y="124" width="320" height="10" rx="5"/><rect x="28" y="148" width="344" height="10" rx="5"/><rect x="28" y="172" width="250" height="10" rx="5"/></g><rect x="28" y="208" width="344" height="116" rx="8" fill="#c6f5e7"/></g>
+                <g transform="translate(448 44)"><rect width="400" height="168" rx="10" fill="#273445"/><use href="#controls"/><path d="M28 62l12 10-12 10M52 84h16" fill="none" stroke="#9bdb4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 116h180M28 136h120" stroke="#667885" stroke-width="8" stroke-linecap="round"/>
+                  <rect y="184" width="400" height="168" rx="10" fill="#fff"/><use href="#controls" y="184"/><g fill="#ffe16b"><rect x="28" y="232" width="100" height="92" rx="8"/><rect x="150" y="232" width="100" height="92" rx="8" fill="#ffc27d"/><rect x="272" y="232" width="100" height="92" rx="8" fill="#ff8c82"/></g></g>
+                <g transform="translate(872 44)"><rect width="488" height="352" rx="10" fill="#fff"/><use href="#controls"/><rect x="28" y="56" width="432" height="180" rx="8" fill="#e4c6fa"/><circle cx="244" cy="146" r="38" fill="#fff"/><path d="M233 126l30 20-30 20z" fill="#a56de2"/><rect x="28" y="264" width="432" height="10" rx="5" fill="#d4d4d4"/><rect x="28" y="264" width="180" height="10" rx="5" fill="#a56de2"/></g>
+              </g>
+              <rect width="960" height="24" fill="#111"/><rect x="440" y="8" width="80" height="8" rx="4" fill="#fff" opacity=".7"/>
+            </svg></div>
+            <figcaption>A drawing of it: windows never shrink to make room, the strip slides instead.</figcaption>
+          </figure>
+        </div>
+        <div class="feature wide">
+          <div>
+            <h3>Columns</h3>
+            <p>A new window opens to the right of the focused one. A column can hold several windows, and dialogs float. <kbd>Super</kbd> + scroll slides the strip, and so does dragging a titlebar sideways.</p>
+            <p>Rest the pointer at a screen edge to preview the window hidden there. This is for the primary monitor; others are left alone.</p>
+          </div>
+          <div>
+          <table>
+            <tr><td><kbd>Super</kbd> + <kbd>arrows</kbd></td><td>Go to another window</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>arrows</kbd></td><td>Move the window</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>R</kbd></td><td>Width: a third, half, two thirds</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>M</kbd></td><td>Full width</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>I</kbd> / <kbd>U</kbd></td><td>Take a window into the column, or put one out</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>C</kbd></td><td>Centre the column</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td><td>Float the window</td></tr>
+          </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <h3>Settings</h3>
+          <p>An icon in the top bar turns tiling on or off, everywhere or for one workspace. The Tiling page in System Settings has the gaps, widths, app rules and shortcuts.</p>
+        </div>
+        <div>
+          <h3>What it changes</h3>
+          <p>Switching workspaces moves to <kbd>Ctrl</kbd> + <kbd>Super</kbd> + <kbd>←</kbd> or <kbd>→</kbd>. Half-screen and edge tiling are turned off, and moving a window to another monitor has no shortcut. Keys you have set yourself are left alone.</p>
+        </div>
+        <div>
+          <h3>Go back</h3>
+          <p>Removing it puts elementary's keys back:</p>
+          <pre><code>sudo apt remove pantheon-paper</code></pre>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <p><a href="https://github.com/arsfeld/pantheon-paper">arsfeld/pantheon-paper</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats · pantheon-extras</title>
+<meta name="description" content="Processor, memory and network in the top bar of elementary OS 8.">
+<link rel="icon" type="image/svg+xml" href="../icons/stats.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
+    <nav>
+      <a href="../">All extras</a>
+      <a href="../#install">Install</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <img src="../icons/stats.svg" width="144" height="144" alt="">
+      <h1>Stats</h1>
+      <p class="lead">The processor, memory and network in the top bar, after <a href="https://github.com/exelban/stats">Stats</a> for macOS.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s stats</pre>
+      </div>
+      <p class="package">Package <code>pantheon-stats</code><span data-version="pantheon-stats"></span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="features">
+        <div class="feature wide">
+          <div>
+            <h3>Shown your way</h3>
+            <p>Each can be a number, a chart, bars for the cores, a ring or just an icon, in the order you like.</p>
+            <p>Click one for its last minutes, the details and the busiest apps. The Stats app shows the same at full size, and is where to choose.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/stats.webp" width="1600" height="949"
+              alt="The settings of the Stats app's processor module, and the processor's popover open in the top bar."></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <h3>Light on the battery</h3>
+          <p>Only what is on show is measured, and less often on battery.</p>
+        </div>
+        <div>
+          <h3>Go back</h3>
+          <p>It adds to the top bar and replaces nothing. To remove it:</p>
+          <pre><code>sudo apt remove pantheon-stats</code></pre>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <p><a href="https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats">arsfeld/nixos, pantheon-stats</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

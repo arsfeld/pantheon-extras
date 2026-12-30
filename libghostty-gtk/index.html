@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>libghostty-gtk · pantheon-extras</title>
+<meta name="description" content="A GTK 4 terminal widget on Ghostty's terminal engine.">
+<link rel="icon" type="image/svg+xml" href="../icons/libghostty-gtk.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
+    <nav>
+      <a href="../">All extras</a>
+      <a href="../#install">Install</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <img src="../icons/libghostty-gtk.svg" width="144" height="144" alt="">
+      <h1>libghostty-gtk</h1>
+      <p class="lead">The terminal widget inside <a href="../terminal/">Terminal</a>, for use in your own GTK 4 app.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s libghostty-gtk-dev</pre>
+      </div>
+      <p class="package">Package <code>libghostty-gtk-dev</code><span data-version="libghostty-gtk-dev"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <h3>What it is</h3>
+          <p>It implements the part of <code>Vte.Terminal</code> that elementary Terminal needs, under <code>GhosttyGtk</code>. libghostty-vt is linked statically, and a VAPI is included.</p>
+        </div>
+        <div>
+          <h3>Build with it</h3>
+          <pre><code>pkg-config --cflags --libs ghostty-gtk-1</code></pre>
+        </div>
+        <div>
+          <h3>Only using Terminal?</h3>
+          <p>You do not need this. Terminal brings the library, <code>libghostty-gtk-1-0</code>, by itself.</p>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <p><a href="https://github.com/arsfeld/libghostty-gtk">arsfeld/libghostty-gtk</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -4,527 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pantheon-extras</title>
-<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, a Control Center in the top bar, a launcher with clipboard history, power and system statistics, and elementary Terminal on Ghostty's terminal engine.">
-<meta name="color-scheme" content="light dark">
-<style>
-  /* elementary's palette: https://elementary.io/brand#color */
-  :root {
-    --blueberry-100: #8cd5ff; --blueberry-300: #64baff; --blueberry-500: #3689e6; --blueberry-700: #0d52bf;
-    --lime-500: #68b723; --strawberry-500: #c6262e; --orange-500: #f37329; --banana-500: #f9c440;
-    --grape-500: #a56de2; --mint-500: #28bca3;
-    --silver-100: #fafafa; --silver-300: #d4d4d4; --silver-500: #abacae; --silver-700: #7e8087;
-    --black-300: #666; --black-500: #333; --black-700: #1a1a1a;
-
-    --bg: var(--silver-100);
-    --bg-alt: #fff;
-    --fg: var(--black-500);
-    --fg-strong: var(--black-700);
-    --muted: var(--black-300);
-    --border: rgba(0, 0, 0, .12);
-    --accent: var(--blueberry-500);
-    --code-bg: #2d2d2d;
-    --code-fg: #f2f2f2;
-    --card-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 3px rgba(0, 0, 0, .12), 0 3px 8px rgba(0, 0, 0, .06);
-    --window-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 6px 12px rgba(0, 0, 0, .14), 0 18px 40px -8px rgba(0, 0, 0, .32);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #222; --bg-alt: #2b2b2b; --fg: #e6e6e6; --fg-strong: #fff; --muted: var(--silver-500);
-      --border: rgba(255, 255, 255, .1); --accent: var(--blueberry-300); --code-bg: #181818;
-      --card-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 3px rgba(0, 0, 0, .4);
-      --window-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 12px rgba(0, 0, 0, .35), 0 18px 40px -8px rgba(0, 0, 0, .6);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #222; --bg-alt: #2b2b2b; --fg: #e6e6e6; --fg-strong: #fff; --muted: var(--silver-500);
-    --border: rgba(255, 255, 255, .1); --accent: var(--blueberry-300); --code-bg: #181818;
-    --card-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 3px rgba(0, 0, 0, .4);
-    --window-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 12px rgba(0, 0, 0, .35), 0 18px 40px -8px rgba(0, 0, 0, .6);
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.6 Inter, "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1, h2, h3 { color: var(--fg-strong); line-height: 1.15; letter-spacing: -.02em; margin: 0; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 300; }
-  h1 strong { font-weight: 700; }
-  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 300; }
-  h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
-  p { margin: 0; }
-  code, pre { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .86em; }
-  :not(pre) > code { background: color-mix(in srgb, var(--fg) 8%, transparent); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
-  img { max-width: 100%; height: auto; display: block; }
-  .shot img, .screen img { width: 100%; }
-
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-
-  /* Header, like wingpanel: thin and quiet */
-  header.top {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 52px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--fg-strong); letter-spacing: -.01em; }
-  .brand:hover { text-decoration: none; }
-  .brand svg { flex: none; }
-  header nav { margin-left: auto; display: flex; gap: 20px; font-size: .92rem; }
-  header nav a { color: var(--fg); opacity: .8; }
-  header nav a:hover { opacity: 1; text-decoration: none; color: var(--accent); }
-  @media (max-width: 560px) { header nav a.optional { display: none; } header nav { gap: 14px; } }
-
-  /* Buttons, after Granite's suggested and flat actions */
-  .button {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 6px;
-    font-weight: 600; font-size: 1rem; line-height: 1.2; cursor: pointer; border: none; text-decoration: none !important;
-  }
-  .button.suggested {
-    color: #fff; background: linear-gradient(to bottom, #4a9bf0, var(--blueberry-500));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 0 1px var(--blueberry-700), 0 2px 4px rgba(13, 82, 191, .35);
-  }
-  .button.suggested:hover { background: linear-gradient(to bottom, #5aa6f5, #4392ea); }
-  .button.flat { color: var(--fg-strong); background: var(--bg-alt); box-shadow: var(--card-shadow); }
-  .button.flat:hover { background: color-mix(in srgb, var(--bg-alt) 92%, var(--fg)); }
-
-  /* Hero */
-  .hero { text-align: center; padding: 72px 0 0; overflow: hidden; }
-  .hero p.lead { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 40rem; margin: 22px auto 0; }
-  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px 0 56px; }
-  .hero .screen { max-width: 1040px; margin: 0 auto; border-radius: 10px 10px 0 0; overflow: hidden; box-shadow: var(--window-shadow); }
-
-  section { padding: 96px 0; }
-  section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .section-head { text-align: center; max-width: 44rem; margin: 0 auto 56px; }
-  .section-head p { color: var(--muted); font-size: 1.1rem; margin-top: 16px; }
-
-  /* A package: its name and its version */
-  .package-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
-  .pkg {
-    font-family: "Roboto Mono", ui-monospace, monospace; font-size: .82rem; color: var(--fg-strong);
-    background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px;
-  }
-  .version { font-size: .8rem; color: var(--muted); }
-  .version:empty { display: none; }
-
-  /* Features with their screenshots */
-  .features { display: grid; gap: 72px; }
-  .feature { display: grid; gap: 24px; }
-  @media (min-width: 860px) {
-    .feature.wide { grid-template-columns: 1fr 1.3fr; align-items: center; gap: 56px; }
-    .feature.wide.flip { grid-template-columns: 1.3fr 1fr; }
-    .feature.wide.flip > :first-child { order: 2; }
-  }
-  .feature .text h3 { margin-bottom: 8px; }
-  .feature .text p { color: var(--muted); }
-  .feature .text p + p { margin-top: 10px; }
-  .shot { border-radius: 10px; overflow: hidden; box-shadow: var(--window-shadow); background: #000; }
-  figure { margin: 0; }
-  figcaption { font-size: .85rem; color: var(--muted); margin-top: 14px; text-align: center; }
-
-  /* Cards */
-  .cards { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-  .card { background: var(--bg-alt); border-radius: 10px; box-shadow: var(--card-shadow); padding: 28px; min-width: 0; }
-  section.alt .card { background: var(--bg); }
-  .card h3 { margin-bottom: 8px; }
-  .card p { color: var(--muted); }
-  .card p + p, .card p + pre, .card pre + p { margin-top: 14px; }
-  .card pre { background: var(--code-bg); color: var(--code-fg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-
-  /* Commands, in an elementary Terminal-looking window */
-  .term { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; box-shadow: var(--window-shadow); overflow: hidden; }
-  .term .bar { display: flex; align-items: center; height: 38px; padding: 0 10px 0 16px; background: color-mix(in srgb, var(--code-bg) 88%, #fff); font-size: .8rem; color: var(--silver-500); }
-  .term .bar span { flex: 1; }
-  .term pre { margin: 0; padding: 16px 20px 20px; overflow-x: auto; line-height: 1.7; }
-  .term pre .p { color: var(--lime-500); user-select: none; }
-  .copy {
-    font: 600 .78rem/1 Inter, system-ui, sans-serif; color: var(--silver-300); background: rgba(255, 255, 255, .08);
-    border: 1px solid rgba(255, 255, 255, .12); border-radius: 5px; padding: 6px 10px; cursor: pointer;
-  }
-  .copy:hover { background: rgba(255, 255, 255, .16); color: #fff; }
-
-  .steps { counter-reset: step; display: grid; gap: 40px; max-width: 860px; margin: 0 auto; }
-  .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; align-items: start; }
-  .step::before {
-    counter-increment: step; content: counter(step);
-    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--blueberry-500); color: #fff; font-weight: 700;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 0 1px var(--blueberry-700);
-  }
-  @media (max-width: 560px) { .step { grid-template-columns: minmax(0, 1fr); } }
-  .step h3 { margin: 6px 0 8px; }
-  .step p { color: var(--muted); margin-bottom: 16px; }
-
-  .fingerprint { font-family: "Roboto Mono", ui-monospace, monospace; font-size: .9rem; color: var(--fg-strong); word-spacing: .2em; }
-
-  footer { padding: 48px 0 64px; color: var(--muted); font-size: .9rem; text-align: center; }
-  footer p + p { margin-top: 6px; }
-</style>
+<meta name="description" content="Little extras for elementary OS 8: a dock with folder stacks, scrolling tiling, a Control Center, a launcher with clipboard history, power and system statistics, and Terminal on the Ghostty engine.">
+<link rel="icon" type="image/svg+xml" href="icons/blueberry.svg">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64baff"/><stop offset="1" stop-color="#0d52bf"/></linearGradient></defs>
-        <circle cx="14" cy="14" r="13" fill="url(#g)"/>
-        <rect x="6" y="16" width="16" height="4" rx="2" fill="#fff"/>
-        <rect x="8" y="9" width="4" height="5" rx="1" fill="#fff" opacity=".85"/>
-        <rect x="16" y="9" width="4" height="5" rx="1" fill="#fff" opacity=".85"/>
-      </svg>
-      pantheon-extras
-    </a>
+    <a class="brand" href="./"><img src="icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
     <nav>
-      <a href="#dock">Dock</a>
-      <a href="#tiling">Tiling</a>
-      <a class="optional" href="#control-center">Control Center</a>
-      <a class="optional" href="#power">Power</a>
-      <a class="optional" href="#search">Search</a>
-      <a class="optional" href="#stats">Stats</a>
-      <a href="#terminal">Terminal</a>
       <a href="#install">Install</a>
-      <a class="optional" href="https://github.com/arsfeld/pantheon-extras">Source</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:0">
-    <div class="wrap">
+  <div class="wrap">
+    <div class="hero">
       <h1>pantheon-extras</h1>
-      <p class="lead">A personal apt repository of Pantheon additions for elementary OS 8.</p>
-      <div class="actions">
-        <a class="button suggested" href="#install">Install</a>
-        <a class="button flat" href="https://github.com/arsfeld/pantheon-extras">Source</a>
-      </div>
-      <div class="screen">
-        <img src="screenshots/desktop.webp" width="1920" height="1080"
-             alt="An elementary OS desktop: the dock along the bottom, with a Downloads stack fanned open above it, newest file nearest the dock.">
-      </div>
+      <p>Little extras for the elementary OS 8 desktop. Pick one to see what it does.</p>
     </div>
-  </section>
 
-  <section id="dock" class="alt">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="package-head"><span class="pkg">pantheon-dock</span><span class="version" data-pkg="pantheon-dock"></span></div>
-        <h2>Dock</h2>
-        <p>elementary's dock with folder stacks and zoom. Replaces <code>io.elementary.dock</code>.</p>
-      </div>
+    <!-- The ids keep links from the old one-page site working: see site.js -->
+    <nav class="collection" aria-label="Extras">
+      <a class="extra" id="dock" href="dock/"><img src="icons/dock.svg" width="112" height="112" alt=""><strong>Dock</strong>Folder stacks, and icons that grow under the pointer</a>
+      <a class="extra" id="tiling" href="tiling/"><img src="icons/tiling.svg" width="112" height="112" alt=""><strong>Tiling</strong>Windows side by side, in a strip that scrolls</a>
+      <a class="extra" id="control-center" href="control-center/"><img src="icons/control-center.svg" width="112" height="112" alt=""><strong>Control Center</strong>Every quick switch in one popover</a>
+      <a class="extra" id="power" href="power/"><img src="icons/power.svg" width="112" height="112" alt=""><strong>Power</strong>Where the battery goes, and how healthy it is</a>
+      <a class="extra" id="search" href="search/"><img src="icons/search.svg" width="112" height="112" alt=""><strong>Search</strong>Apps, files, sums and what you copied</a>
+      <a class="extra" id="stats" href="stats/"><img src="icons/stats.svg" width="112" height="112" alt=""><strong>Stats</strong>Processor, memory and network in the top bar</a>
+      <a class="extra" id="terminal" href="terminal/"><img src="icons/terminal.svg" width="112" height="112" alt=""><strong>Terminal</strong>elementary Terminal on the Ghostty engine</a>
+      <a class="extra" id="libghostty-gtk" href="libghostty-gtk/"><img src="icons/libghostty-gtk.svg" width="112" height="112" alt=""><strong>libghostty-gtk</strong>For developers: that terminal, as a GTK 4 widget</a>
+    </nav>
+  </div>
 
-      <div class="features">
-        <div class="feature wide">
-          <div class="text">
-            <h3>Folder stacks</h3>
-            <p>Drag a folder from Files onto the dock to add it as a stack. It opens as a fan, newest file
-              nearest the dock. Right-click it to change the view or sort order, or to remove it.</p>
-          </div>
-          <figure>
-            <div class="shot"><img src="screenshots/dock-fan.webp" width="760" height="560" loading="lazy"
-              alt="A Downloads stack fanned open above the dock, each file with its name and icon, and Open in Files at the top."></div>
-          </figure>
-        </div>
-
-        <div class="feature wide flip">
-          <div class="text">
-            <h3>Applications grid</h3>
-            <p>The Applications stack shows installed apps and app folders as a grid. Any stack can be a grid
-              or a fan.</p>
-          </div>
-          <figure>
-            <div class="shot"><img src="screenshots/dock-grid.webp" width="860" height="600" loading="lazy"
-              alt="The Applications stack open as a grid popover of app icons above the dock, with Games and System folders in the last row."></div>
-          </figure>
-        </div>
-
-        <div class="feature">
-          <figure>
-            <div class="shot"><img src="screenshots/dock-zoom.webp" width="1060" height="170" loading="lazy"
-              alt="The dock with the Music and Photos icons magnified under the pointer, their neighbours growing less and spreading apart."></div>
-          </figure>
-          <div class="cards">
-            <div class="card">
-              <h3>Zoom</h3>
-              <p>Icons near the pointer grow, redrawn from the icon theme at the larger size. On by default.</p>
-              <pre><code>gsettings set io.elementary.dock zoom-size 84
-gsettings set io.elementary.dock zoom-enabled false</code></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tiling">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="package-head"><span class="pkg">pantheon-paper</span><span class="version" data-pkg="pantheon-paper"></span></div>
-        <h2>Tiling</h2>
-        <p>A Gala plugin for PaperWM-style tiling. Each workspace on the primary monitor is a horizontal strip
-          of columns that scrolls to the focused window.</p>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>Columns</h3>
-          <p>New windows open to the right of the focused one. A column can hold several windows; dialogs float.
-            Super+scroll pans the strip.</p>
-        </div>
-        <div class="card">
-          <h3>Keys</h3>
-          <pre><code>Super+arrows        focus
-Super+Shift+arrows  move
-Super+R             width ⅓ ½ ⅔
-Super+M             full width
-Super+I / Super+U   slurp / barf
-Super+C             centre
-Super+Shift+F       float</code></pre>
-        </div>
-        <div class="card">
-          <h3>What it changes</h3>
-          <p>Workspace switching moves to <code>Ctrl+Super+←/→</code>. Half-screen and edge tiling are turned
-            off and move-to-monitor is unbound. Keys you have set yourself are left alone.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="control-center" class="alt">
-    <div class="wrap">
-      <div class="feature wide">
-        <div class="text">
-          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-control-center</span><span class="version" data-pkg="pantheon-control-center"></span></div>
-          <h2>Control Center</h2>
-          <p style="margin-top:16px">One popover in the top bar, after macOS' Control Center and GNOME's Quick Settings: Wi-Fi,
-            Bluetooth, power mode, Do Not Disturb, dark style, Night Light, keep awake and microphone tiles,
-            brightness and volume sliders, the media player and the session buttons.</p>
-          <p>It takes the place of elementary's Quick Settings icon, which comes back when the package is removed.
-            What the computer does not have, it does not show.</p>
-        </div>
-        <figure>
-          <div class="shot"><img src="screenshots/control-center.webp" width="800" height="510" loading="lazy"
-            alt="The Control Center popover in light and dark style: eight tiles, three sliders, a media player, and settings, lock and power buttons."></div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="power">
-    <div class="wrap">
-      <div class="feature wide">
-        <div class="text">
-          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-power</span><span class="version" data-pkg="pantheon-power"></span></div>
-          <h2>Power</h2>
-          <p style="margin-top:16px">What <a href="https://github.com/exelban/stats">Stats</a> shows on macOS, behind elementary's own battery icon: the watts in use now
-            and over the last hour, the power and temperature of the processor and graphics card, fans,
-            the busiest apps, and the battery's health and charge cycles. The watts can also stay in the top bar.</p>
-          <p>Nothing is measured while it is closed, so it costs no battery, and what the computer does not report,
-            it does not show. Replaces wingpanel-indicator-power.</p>
-        </div>
-        <figure>
-          <div class="shot"><img src="screenshots/power.webp" width="800" height="639" loading="lazy"
-            alt="The battery popover in light and dark style: a graph of the last hour's power, then sections for sensors, the busiest apps and the battery."></div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="search" class="alt">
-    <div class="wrap">
-      <div class="feature wide">
-        <div class="text">
-          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-search</span><span class="version" data-pkg="pantheon-search"></span></div>
-          <h2>Search</h2>
-          <p style="margin-top:16px">One window for apps, open windows, files, sums and conversions, settings and session actions,
-            after macOS' Spotlight. A tap of <kbd>Super</kbd> opens it. <kbd>Super</kbd>+<kbd>V</kbd> opens the clipboard
-            history, with text, links, colors, images and files, and Enter pastes into the app you were in.</p>
-          <p>The history is kept in memory only, for 8 hours unless you choose otherwise, and leaves out what a password
-            manager marks as secret. Search takes the place of elementary's Applications menu, which comes back when
-            the package is removed.</p>
-        </div>
-        <figure>
-          <div class="shot"><img src="screenshots/search.webp" width="800" height="620" loading="lazy"
-            alt="The clipboard history: a list of copied text, a file, an image, a color and a link, with a preview of the selected image."></div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="stats">
-    <div class="wrap">
-      <div class="feature wide">
-        <div class="text">
-          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-stats</span><span class="version" data-pkg="pantheon-stats"></span></div>
-          <h2>Stats</h2>
-          <p style="margin-top:16px">The processor, memory and network in the top bar, after <a href="https://github.com/exelban/stats">Stats</a>
-            for macOS. Show each as a number, a chart, bars for the cores, a ring or just an icon, in the order you like.
-            Its popover has the last minutes, the details and the busiest apps.</p>
-          <p>The Stats app shows the same at full size, and is where to choose. Only what is on show is measured,
-            and less often on battery.</p>
-        </div>
-        <figure>
-          <div class="shot"><img src="screenshots/stats.webp" width="800" height="475" loading="lazy"
-            alt="The settings of the Stats app's processor module, and the processor's popover open in the top bar."></div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="terminal">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="package-head"><span class="pkg">pantheon-terminal-ghostty</span><span class="version" data-pkg="pantheon-terminal-ghostty"></span></div>
-        <h2>Terminal</h2>
-        <p>elementary Terminal with VTE swapped for <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>,
-          a GTK 4 widget on <a href="https://lib.ghostty.org/">libghostty-vt</a>. Replaces
-          <code>io.elementary.terminal</code>. Tabs, themes and paste protection work as before.</p>
-      </div>
-
-      <figure>
-        <div class="shot"><img src="screenshots/terminal.webp" width="1120" height="380" loading="lazy"
-          alt="elementary Terminal with two tabs, showing a truecolor gradient, the palette, bold, italic, curly and double underlines, accented and CJK text, and a hyperlink."></div>
-        <figcaption>Supports truecolor, styled underlines, wide characters, OSC 8 links, OSC 52 clipboard, the kitty
-          keyboard protocol and synchronized output.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="package-head">
-          <span class="pkg">libghostty-gtk-1-0</span><span class="pkg">libghostty-gtk-dev</span><span class="version" data-pkg="libghostty-gtk-1-0"></span>
-        </div>
-        <h2>libghostty-gtk</h2>
-        <p>The terminal widget behind Terminal. It implements the part of <code>Vte.Terminal</code> that elementary
-          Terminal needs, under <code>GhosttyGtk</code>. libghostty-vt is linked statically; a VAPI is included.</p>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <pre><code>sudo apt install libghostty-gtk-dev
-pkg-config --cflags --libs ghostty-gtk-1</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap">
+  <section id="install" class="alt">
+    <div class="wrap install">
       <div class="section-head">
         <h2>Install</h2>
-        <p>elementary OS 8 (noble, amd64) only.</p>
+        <p>Pick what you want and paste the command into Terminal.</p>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div>
-            <h3>Add the repository</h3>
-            <p><code>signed-by</code> makes apt trust this key for this repository only.</p>
-            <div class="term">
-              <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="add">Copy</button></div>
-<pre id="add"><span class="p">$ </span>sudo curl -fsSLo /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg
-<span class="p">$ </span>echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" \
-    | sudo tee /etc/apt/sources.list.d/pantheon-extras.list
-<span class="p">$ </span>sudo apt update</pre>
-            </div>
-          </div>
-        </div>
-        <div class="step">
-          <div>
-            <h3>Install packages</h3>
-            <p>The dock, tiling, Control Center, Power, Search and Stats take effect at your next login.</p>
-            <div class="term">
-              <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="pkgs">Copy</button></div>
-<pre id="pkgs"><span class="p">$ </span>sudo apt install pantheon-dock
-<span class="p">$ </span>sudo apt install pantheon-paper
-<span class="p">$ </span>sudo apt install pantheon-terminal-ghostty
-<span class="p">$ </span>sudo apt install pantheon-control-center
-<span class="p">$ </span>sudo apt install pantheon-power
-<span class="p">$ </span>sudo apt install pantheon-search
-<span class="p">$ </span>sudo apt install pantheon-stats</pre>
-            </div>
-          </div>
-        </div>
-        <div class="step">
-          <div>
-            <h3>Revert</h3>
-            <p>Installing elementary's packages again replaces these. Removing pantheon-paper puts Pantheon's keys back.</p>
-            <div class="term">
-              <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="back">Copy</button></div>
-<pre id="back"><span class="p">$ </span>sudo apt install io.elementary.dock io.elementary.terminal wingpanel-indicator-power
-<span class="p">$ </span>sudo apt remove pantheon-paper pantheon-control-center pantheon-search pantheon-stats</pre>
-            </div>
-          </div>
-        </div>
+      <fieldset class="picks" aria-label="What to install">
+        <label><input type="checkbox" value="dock"><img src="icons/dock.svg" width="32" height="32" alt="">Dock</label>
+        <label><input type="checkbox" value="tiling"><img src="icons/tiling.svg" width="32" height="32" alt="">Tiling</label>
+        <label><input type="checkbox" value="control-center"><img src="icons/control-center.svg" width="32" height="32" alt="">Control Center</label>
+        <label><input type="checkbox" value="power"><img src="icons/power.svg" width="32" height="32" alt="">Power</label>
+        <label><input type="checkbox" value="search"><img src="icons/search.svg" width="32" height="32" alt="">Search</label>
+        <label><input type="checkbox" value="stats"><img src="icons/stats.svg" width="32" height="32" alt="">Stats</label>
+        <label><input type="checkbox" value="terminal"><img src="icons/terminal.svg" width="32" height="32" alt="">Terminal</label>
+      </fieldset>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre id="command" aria-live="polite">wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh</pre>
       </div>
+      <p class="after">With nothing picked, it asks you in Terminal. Log out and back in when it is done; updates then
+        come with the rest of the system's.</p>
 
-      <div class="cards" style="max-width:860px;margin:72px auto 0">
-        <div class="card">
-          <h3>Signing key</h3>
-          <p><code>arsfeld apt &lt;alex@rosenfeld.one&gt;</code>, RSA 4096</p>
-          <p class="fingerprint">4D10 1C42 0595 DC60 79F4 E577 0D5C 3479 3F4F 06A7</p>
-          <p><a href="pantheon-extras.gpg">Binary</a> · <a href="pantheon-extras.asc">Armored</a></p>
-        </div>
-        <div class="card">
-          <h3>Where it comes from</h3>
-          <p>Built by each project's CI in elementary's OS 8 container
-            (<a href="https://github.com/arsfeld/elementary-dock">elementary-dock</a>,
-            <a href="https://github.com/arsfeld/pantheon-paper">pantheon-paper</a>,
-            <a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">pantheon-control-center</a>,
-            <a href="https://github.com/arsfeld/nixos/tree/master/modules/desktop/pantheon-power">pantheon-power</a>,
-            <a href="https://github.com/arsfeld/nixos/tree/master/packages/pantheon-search">pantheon-search</a>,
-            <a href="https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats">pantheon-stats</a>,
-            <a href="https://github.com/arsfeld/elementary-terminal">elementary-terminal</a>,
-            <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>). Each publish is test-installed
-            in a clean container.</p>
-        </div>
+      <details>
+        <summary>What the command does</summary>
+        <p><a href="install.sh">The script</a> checks that this is elementary OS 8 on a 64-bit Intel or AMD computer,
+          adds this apt repository and its key, and installs what you picked. apt shows the changes and asks before
+          making them.</p>
+      </details>
+      <details>
+        <summary>Add the repository by hand</summary>
+        <p><code>signed-by</code> makes apt trust this key for this repository only.</p>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" | sudo tee /etc/apt/sources.list.d/pantheon-extras.list
+sudo apt update</pre>
       </div>
+        <p>Each extra's page has the name of its package.</p>
+      </details>
+      <details>
+        <summary>Go back to how it was</summary>
+        <p>Installing elementary's own packages again replaces these, and removing the others brings back what they
+          stood in for. Each extra's page has the command for that one alone.</p>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo apt install io.elementary.dock io.elementary.terminal wingpanel-indicator-power
+sudo apt remove pantheon-paper pantheon-control-center pantheon-search pantheon-stats
+sudo rm /etc/apt/sources.list.d/pantheon-extras.list /usr/share/keyrings/pantheon-extras.gpg</pre>
+      </div>
+      </details>
+      <details>
+        <summary>Signing key</summary>
+        <p><code>arsfeld apt &lt;alex@rosenfeld.one&gt;</code>, RSA 4096,
+          <a href="pantheon-extras.gpg">binary</a> or <a href="pantheon-extras.asc">armored</a></p>
+        <p class="fingerprint">4D10 1C42 0595 DC60 79F4 E577 0D5C 3479 3F4F 06A7</p>
+      </details>
+      <details>
+        <summary>Where the packages come from</summary>
+        <p>Each project's CI builds its own in elementary's OS 8 container, from the source linked on its page. After
+          every publish, all of them are installed in a clean container as a test.</p>
+      </details>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>Experimental, and not affiliated with elementary or Ghostty.</p>
-    <p>Source: <a href="https://github.com/arsfeld/pantheon-extras">arsfeld/pantheon-extras</a></p>
-  </div>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
 </footer>
 
-<script>
-  // Copy buttons copy the commands without their "$ " prompts.
-  document.querySelectorAll(".copy").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var pre = document.getElementById(button.dataset.copy);
-      var text = Array.from(pre.childNodes).filter(function (n) {
-        return !(n.nodeType === 1 && n.classList.contains("p"));
-      }).map(function (n) { return n.textContent; }).join("");
-      navigator.clipboard.writeText(text.trim() + "\n").then(function () {
-        button.textContent = "Copied";
-        setTimeout(function () { button.textContent = "Copy"; }, 1500);
-      }, function () {});
-    });
-  });
-
-  // Each package's current version, read from this repository's own index. The
-  // pool keeps three versions of each; the build timestamp in the version sorts as text.
-  fetch("dists/noble/main/binary-amd64/Packages").then(function (r) {
-    return r.ok ? r.text() : "";
-  }).then(function (text) {
-    var newest = {};
-    text.split(/\n\n+/).forEach(function (stanza) {
-      var pkg = /^Package: (.+)$/m.exec(stanza), ver = /^Version: (.+)$/m.exec(stanza);
-      if (pkg && ver && (!newest[pkg[1]] || ver[1] > newest[pkg[1]])) newest[pkg[1]] = ver[1];
-    });
-    document.querySelectorAll(".version[data-pkg]").forEach(function (el) {
-      var v = newest[el.dataset.pkg];
-      if (v) el.textContent = "version " + v.replace(/\+.*$/, "");
-    });
-  }).catch(function () {});
-</script>
+<script src="site.js"></script>
 </body>
 </html>
