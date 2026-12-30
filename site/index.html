@@ -44,40 +44,44 @@
     <div class="wrap install">
       <div class="section-head">
         <h2>Install</h2>
-        <p>Pick what you want and paste the command into Terminal.</p>
+        <p>For elementary OS 8, on 64-bit Intel and AMD computers.</p>
       </div>
+
+      <h3>1. Add the repository</h3>
+      <p>Once. <code>signed-by</code> makes apt trust this key for this repository only.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+
+      <h3>2. Install what you want</h3>
+      <p>Everything is picked. Take out what you do not want.</p>
       <fieldset class="picks" aria-label="What to install">
-        <label><input type="checkbox" value="dock"><img src="icons/dock.svg" width="32" height="32" alt="">Dock with zoom</label>
-        <label><input type="checkbox" value="tiling"><img src="icons/tiling.svg" width="32" height="32" alt="">Scrolling tiling</label>
-        <label><input type="checkbox" value="control-center"><img src="icons/control-center.svg" width="32" height="32" alt="">Control Center</label>
-        <label><input type="checkbox" value="power"><img src="icons/power.svg" width="32" height="32" alt="">Battery with stats</label>
-        <label><input type="checkbox" value="search"><img src="icons/search.svg" width="32" height="32" alt="">Search with clipboard</label>
-        <label><input type="checkbox" value="stats"><img src="icons/stats.svg" width="32" height="32" alt="">System stats</label>
-        <label><input type="checkbox" value="terminal"><img src="icons/terminal.svg" width="32" height="32" alt="">Ghostty Terminal</label>
+        <label><input type="checkbox" value="dock" data-package="pantheon-dock" checked><img src="icons/dock.svg" width="32" height="32" alt="">Dock with zoom</label>
+        <label><input type="checkbox" value="tiling" data-package="pantheon-paper" checked><img src="icons/tiling.svg" width="32" height="32" alt="">Scrolling tiling</label>
+        <label><input type="checkbox" value="control-center" data-package="pantheon-control-center" checked><img src="icons/control-center.svg" width="32" height="32" alt="">Control Center</label>
+        <label><input type="checkbox" value="power" data-package="pantheon-power" checked><img src="icons/power.svg" width="32" height="32" alt="">Battery with stats</label>
+        <label><input type="checkbox" value="search" data-package="pantheon-search" checked><img src="icons/search.svg" width="32" height="32" alt="">Search with clipboard</label>
+        <label><input type="checkbox" value="stats" data-package="pantheon-stats" checked><img src="icons/stats.svg" width="32" height="32" alt="">System stats</label>
+        <label><input type="checkbox" value="terminal" data-package="pantheon-terminal-ghostty" checked><img src="icons/terminal.svg" width="32" height="32" alt="">Ghostty Terminal</label>
       </fieldset>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre id="command" aria-live="polite">wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh</pre>
+        <pre id="packages" aria-live="polite">sudo apt install pantheon-dock pantheon-paper pantheon-control-center pantheon-power pantheon-search pantheon-stats pantheon-terminal-ghostty</pre>
       </div>
-      <p class="after">With nothing picked, it asks you in Terminal. Log out and back in when it is done; updates then
-        come with the rest of the system's.</p>
+      <p>Log out and back in when it is done. Updates come with the rest of the system's.</p>
 
       <details>
-        <summary>What the command does</summary>
-        <p><a href="install.sh">The script</a> checks that this is elementary OS 8 on a 64-bit Intel or AMD computer,
-          adds this apt repository and its key, and installs what you picked. apt shows the changes and asks before
-          making them.</p>
-      </details>
-      <details>
-        <summary>Add the repository by hand</summary>
-        <p><code>signed-by</code> makes apt trust this key for this repository only.</p>
+        <summary>Or let a script do both</summary>
+        <p><a href="install.sh">The script</a> checks that this is elementary OS 8, adds the repository and installs
+          what is picked above. apt still shows the changes and asks before making them.</p>
         <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg
-echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" | sudo tee /etc/apt/sources.list.d/pantheon-extras.list
-sudo apt update</pre>
+        <pre id="script">wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s dock tiling control-center power search stats terminal</pre>
       </div>
-        <p>Each extra's page has the name of its package.</p>
       </details>
       <details>
         <summary>Go back to how it was</summary>

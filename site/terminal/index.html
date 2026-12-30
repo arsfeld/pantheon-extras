@@ -29,8 +29,18 @@
       <p class="lead">The elementary Terminal you know, running on Ghostty's engine instead of VTE. Tabs, themes and paste protection work as before.</p>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s terminal</pre>
+        <pre>sudo apt install pantheon-terminal-ghostty</pre>
       </div>
+      <details class="first">
+        <summary>First time? Add the repository before that</summary>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+      </details>
       <p class="package">Package <code>pantheon-terminal-ghostty</code><span data-version="pantheon-terminal-ghostty"></span></p>
     </div>
   </section>

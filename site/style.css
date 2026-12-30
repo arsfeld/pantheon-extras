@@ -70,7 +70,10 @@ header nav { margin-left: auto; display: flex; gap: 20px; font-size: .92rem; }
 
 /* Install: what to pick, and the command it makes */
 .install { max-width: 760px; margin: 0 auto; }
-.picks { border: 0; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.install > h3 { margin: 48px 0 6px; }
+.install > p { color: var(--muted); margin-bottom: 16px; }
+.install > .term + p { margin: 18px 0 0; }
+.picks { border: 0; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 10px; }
 .picks label {
   display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 8px; cursor: pointer; user-select: none;
   border-radius: 999px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); color: var(--fg-strong); font-weight: 500;
@@ -80,7 +83,6 @@ header nav { margin-left: auto; display: flex; gap: 20px; font-size: .92rem; }
 .picks label:hover { box-shadow: 0 0 0 1px var(--silver-500); }
 .picks label:has(:checked) { background: color-mix(in srgb, var(--blueberry-500) 16%, var(--bg)); box-shadow: 0 0 0 2px var(--blueberry-500); }
 .picks label:has(:focus-visible) { outline: 3px solid var(--blueberry-300); outline-offset: 3px; }
-.after { color: var(--muted); font-size: .95rem; margin-top: 18px; text-align: center; }
 details { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px; }
 details:first-of-type { margin-top: 40px; }
 summary { cursor: pointer; font-weight: 600; color: var(--fg-strong); }
@@ -104,6 +106,8 @@ details p { color: var(--muted); }
 .about .lead { font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--muted); max-width: 40rem; margin: 14px auto 0; text-wrap: balance; }
 .package { margin-top: 16px; font-size: .85rem; color: var(--muted); }
 .about .term { max-width: 760px; margin: 32px auto 0; }
+.about .first { max-width: 760px; margin: 18px auto 0; border: 0; padding: 0; font-size: .95rem; }
+.about .first .term { margin-top: 14px; font-size: 17px; }
 .features { display: grid; gap: 64px; }
 .feature { display: grid; gap: 24px; }
 .feature p { color: var(--muted); }

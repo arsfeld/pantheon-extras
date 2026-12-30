@@ -29,8 +29,18 @@
       <p class="lead">elementary snaps windows to halves of the screen. This lines up as many as you like in a strip that scrolls to the one you are using, after PaperWM. The dock, the top bar and multitasking view stay as they are.</p>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s tiling</pre>
+        <pre>sudo apt install pantheon-paper</pre>
       </div>
+      <details class="first">
+        <summary>First time? Add the repository before that</summary>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+      </details>
       <p class="package">Package <code>pantheon-paper</code><span data-version="pantheon-paper"></span></p>
     </div>
   </section>

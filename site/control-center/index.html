@@ -29,8 +29,18 @@
       <p class="lead">Quick Settings, grown up: Wi-Fi, Bluetooth, sound, brightness, media and more in one popover, after macOS' Control Center.</p>
       <div class="term">
         <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
-        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s control-center</pre>
+        <pre>sudo apt install pantheon-control-center</pre>
       </div>
+      <details class="first">
+        <summary>First time? Add the repository before that</summary>
+        <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &amp;&amp;
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &amp;&amp;
+sudo apt update</pre>
+      </div>
+      </details>
       <p class="package">Package <code>pantheon-control-center</code><span data-version="pantheon-control-center"></span></p>
     </div>
   </section>

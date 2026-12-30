@@ -26,12 +26,15 @@ An apt repository for elementary OS 8 (noble, amd64), served at
 ## Install
 
 ```sh
-wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh
+sudo wget -qO /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg &&
+echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" |
+  sudo tee /etc/apt/sources.list.d/pantheon-extras.list &&
+sudo apt update
+sudo apt install pantheon-dock pantheon-paper pantheon-control-center pantheon-power pantheon-search pantheon-stats pantheon-terminal-ghostty
 ```
 
-`site/install.sh` adds this repository and its key, then installs what you choose. To skip the
-question, name them: `… | sh -s dock tiling control-center power search stats terminal`. Log out
-and back in when it is done. The page has the commands for adding the repository by hand.
+Leave out what you do not want, and log out and back in when it is done. Or let `site/install.sh`
+do both: `wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh` asks what to install.
 
 The packages were called `io.elementary.dock-extras`, `io.elementary.terminal-ghostty` and
 `wingpanel-indicator-control-center` until 2026-12-30. Those names are now empty packages that
@@ -62,7 +65,7 @@ from the repo's `Packages` index, so they need no edit for a new build.
 
 ## The site
 
-Plain files, no build step. `site/index.html` is the collection and the installer's picker, and
+Plain files, no build step. `site/index.html` is the collection and the install steps, and
 each extra has its own page, `site/<name>/index.html`. To add one: its page, an icon in
 `site/icons/` (elementary style: thin darker edge, light line inside it, soft shadow), its card and its checkbox in `site/index.html`, its line and package name in
 `site/install.sh`, and the `verify` job. A card's `id` sends links from the old one-page site,
