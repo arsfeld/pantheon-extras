@@ -456,6 +456,33 @@ Description: launcher with clipboard history for Pantheon
  The panel loads indicators at startup, so log out and back in after
  installing.
 
+Package: pantheon-search
+Architecture: amd64
+Version: 0.1.0+git20261230213119.51410be7
+Priority: optional
+Section: x11
+Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
+Installed-Size: 319
+Depends: gala, io.elementary.wingpanel, librsvg2-common, qalc, dconf-gsettings-backend | gsettings-backend, init-system-helpers (>= 1.52), libc6 (>= 2.34), libcairo2 (>= 1.10.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libgee-0.8-2 (>= 0.8.3), libglib2.0-0t64 (>= 2.79.0), libgranite7 (>= 7.2.0), libgtk-3-0t64 (>= 3.0.0), libgtk-4-1 (>= 4.12.0), libwayland-client0 (>= 1.20.0), libwingpanel3, libx11-6
+Filename: pool/main/nixos/pantheon-search_0.1.0+git20261230213119.51410be7_amd64.deb
+Size: 99760
+MD5sum: fa701bd2d2b0b147b65072c00cc4622c
+SHA1: 8afb24c48edd48975e05d3590f5737e88b69e4dc
+SHA256: ae95d7f082f11d949eed046ef20ca4aa90feace2907a042f2ab81126bfe009ed
+SHA512: 4194e4f984b60291c3517f6b7640088573472f38d1abe9b65cef8b8e0ff0e8e81dd6e722faa4a67f8ea7d1dbcfb6353127cfacea792ebf6dee9c71cb5b8d2eae
+Homepage: https://github.com/arsfeld/nixos/tree/master/packages/pantheon-search
+Description: launcher with clipboard history for Pantheon
+ One window for apps, open windows, files, sums and conversions, settings,
+ session actions and the clipboard history, after macOS' Spotlight. A tap of
+ Super or Alt+F2 opens it, and Super+V the clipboard history.
+ .
+ It takes the place of elementary's Applications menu, which comes back when
+ this package is removed. The clipboard history is kept in memory only, and
+ leaves out what a password manager marks as secret.
+ .
+ The panel loads indicators at startup, so log out and back in after
+ installing.
+
 Package: pantheon-stats
 Architecture: amd64
 Version: 0.1.0+git20261230201931.57e884e2

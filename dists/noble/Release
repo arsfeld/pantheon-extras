@@ -1,28 +1,28 @@
 Architectures: amd64
 Codename: noble
 Components: main
-Date: Wed, 30 Dec 2026 21:25:46 +0000
+Date: Wed, 30 Dec 2026 21:34:46 +0000
 Description: The elementary dock with extras, PaperWM-style tiling, a Control Center, a launcher with clipboard history, power and system statistics and elementary Terminal on libghostty-gtk, for elementary OS 8
 Label: pantheon-extras
 Origin: arsfeld
 Suite: noble
 MD5Sum:
- 6c1901b16274088452edd7fd86222d28             2091 Release
- 330df20d3acc77c6b25e1d7226ae87eb            36603 main/binary-amd64/Packages
- fc1f84b2b667fa26220909be23fb6772             8457 main/binary-amd64/Packages.gz
- c4035ef4e85e18f60018e5a68b07c2a1             7688 main/binary-amd64/Packages.xz
+ 070414b5b310a545e81de2fbdfd55e97             2126 Release
+ 1f60a4569ec5df0d36d76e8e3aba2aa8            38233 main/binary-amd64/Packages
+ 81ba675d9b61238d096e6c413c2a50ad             8669 main/binary-amd64/Packages.gz
+ b6ba381aedd6eaa9f90249ba292110d9             7852 main/binary-amd64/Packages.xz
 SHA1:
- 1bbbd7861fd9c02effb74308580460cc1f054760             2091 Release
- ad79ae6794f839a5f2383757a1f2d856bab2d1a0            36603 main/binary-amd64/Packages
- 12794d4ed81bce774022a5670d84dedf5dcc2a12             8457 main/binary-amd64/Packages.gz
- 4b17eb8e3c01771ce8dbc43c297d2fce9b8b3b91             7688 main/binary-amd64/Packages.xz
+ 1016aec14ec15234c6500baeb8872a2bc637966a             2126 Release
+ 8feadc60e21dcaeeae4827da91d9243192d86a50            38233 main/binary-amd64/Packages
+ ed9dd65d1ed7c5a374d120212337bb47755aa9d1             8669 main/binary-amd64/Packages.gz
+ 2b672ac739ce4af4e216b1e17ddf0c417b315301             7852 main/binary-amd64/Packages.xz
 SHA256:
- 218c751cefd89bc6a5c31507a2639c197c3a39631893e0dbcc348a31fd9b8d56             2091 Release
- b8c39438d2f62163ccf416d7e0e2b25b1f2c952a51088adaf41ba95c8ced208f            36603 main/binary-amd64/Packages
- 8eedb2b56f02f79a7472f658f9e29e86a86c1a5f219da85f021d098e7e9caaaa             8457 main/binary-amd64/Packages.gz
- ca51c8d097ed09f771a9e635c003830d8d16c59eb6daa66b038854525665fa0c             7688 main/binary-amd64/Packages.xz
+ ba277fa32eec521741eb5e1c4c35d6f887c916b240d5c26855d15076680e25f5             2126 Release
+ 95a598aef16120622b1177c6a3b453a14062cfe8e8d57c5e8b6be5585f2f18a4            38233 main/binary-amd64/Packages
+ e4305ac9d598b12112012b4b8b8f01f0bd116a000555ed9875330466a8d24672             8669 main/binary-amd64/Packages.gz
+ b1a225c933fe5ddf83bf69b32457fda27ea106b64234a10862c0d02f8623a772             7852 main/binary-amd64/Packages.xz
 SHA512:
- 9ab70b4cb5a655ef5c80a46ed8d613b6d3839996a0aac970769c8d4e6d0542152b996fa40321a74173edeccd30b3d2ee580808ea4835f07e9c2f29a14ebde4f6             2091 Release
- aeb98ec3bd3e2dab3bf3cf6e884bb4ed855ba25cac4e07f9644a17d7b700eafa4c27295550cf9295b0a78db4dd1c2d63d68e919a6a1a2fab0e28eb7cb7d38b99            36603 main/binary-amd64/Packages
- 1abd79efe4b5450e92e8a8f556d3abf2ba8437d5009280a8d8676c8d472887a00e660b36b0d0e8d47f1987725b4170fc466042af3319ed510985cdf7e76c5b1b             8457 main/binary-amd64/Packages.gz
- 994bdeddcdb3d7f12f4b1cc4994f5697681c4892b50ad73fb75d5c70c45d792f114a6d15e6bf71fd51215e4c8ecfc63d107a9e5b643f8bd5c123f6ed5d227552             7688 main/binary-amd64/Packages.xz
+ 82abaf0eaaf3ed41baf68b1e83806406e18e4cdc1bbb2a5f1e6673d93f98448fa38a0ff2cba43ac69f926a9bfb6f7eb760e11b5f8d12a84687c32fccb8d45372             2126 Release
+ 368314a05441eecedc6e2074fcddf12a5e54d6151515a146593dbb770dddba5192bb7ac7aad408a44deb7986be025cf84cbcee33c5de4f8ad1314d77102b4571            38233 main/binary-amd64/Packages
+ 5157665e336c67a2f09e357e867f968cc2ef43cdd67d0aaab4738042f5a5489b13660a39d1095edb79aa42b67591c7d55fbba1ae2895954466564e41a5a291ac             8669 main/binary-amd64/Packages.gz
+ ffc6af2f3e16a3b4bddbfa37c8427386fd30b63288447cae104a5a4cf7018aa9c5d540fabd01323c2129f1cf4edcc31b67c781fc650952aa65f10c3c730b24ec             7852 main/binary-amd64/Packages.xz
