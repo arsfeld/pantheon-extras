@@ -90,23 +90,16 @@ jobs:
           done
           echo "Pages still serves another InRelease after 10 minutes" >&2
           exit 1
-      - name: Install from the repo, as the README says
+      - name: Install with the page's command
         run: |
           export DEBIAN_FRONTEND=noninteractive
-          curl -fsSLo /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg
-          echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" \
-            > /etc/apt/sources.list.d/pantheon-extras.list
-          apt-update-retry
-          apt-get install -y io.elementary.terminal
-          apt-get install -y pantheon-terminal-ghostty
-          apt-get install -y io.elementary.dock
-          apt-get install -y pantheon-dock
-          apt-get install -y pantheon-paper
-          apt-get install -y pantheon-control-center
-          apt-get install -y wingpanel-indicator-power
-          apt-get install -y pantheon-power
-          apt-get install -y pantheon-stats
-          apt-get install -y pantheon-search
+          # elementary's own first, so that the packages have something to replace.
+          apt-get install -y io.elementary.terminal io.elementary.dock wingpanel-indicator-power wget
+          # The page's command relies on elementary OS coming with wget.
+          apt-cache depends elementary-minimal elementary-standard elementary-desktop ubuntu-standard | grep -wE 'wget|curl' || true
+          # The commit in the address gets past copies that Pages' CDN still has.
+          wget -qO- "https://arsfeld.github.io/pantheon-extras/install.sh?${GITHUB_SHA}" |
+            sh -s dock tiling control-center power search stats terminal
       - name: Check the result
         run: |
           set -x

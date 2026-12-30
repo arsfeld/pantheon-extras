@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Center · pantheon-extras</title>
+<meta name="description" content="A Control Center in the top bar of elementary OS 8.">
+<link rel="icon" type="image/svg+xml" href="../icons/control-center.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
+    <nav>
+      <a href="../">All extras</a>
+      <a href="../#install">Install</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <img src="../icons/control-center.svg" width="144" height="144" alt="">
+      <h1>Control Center</h1>
+      <p class="lead">One popover in the top bar for the switches you reach for, after macOS' Control Center and GNOME's Quick Settings.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s control-center</pre>
+      </div>
+      <p class="package">Package <code>pantheon-control-center</code><span data-version="pantheon-control-center"></span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="features">
+        <div class="feature wide">
+          <div>
+            <h3>All in one place</h3>
+            <p>Tiles for Wi-Fi, Bluetooth, power mode, Do Not Disturb, dark style, Night Light, keep awake and the microphone.</p>
+            <p>Under them are sliders for brightness and volume, the media player, and settings, lock and power.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/control-center.webp" width="800" height="510"
+              alt="The Control Center popover in light and dark style: eight tiles, three sliders, a media player, and settings, lock and power buttons."></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <h3>Fits the computer</h3>
+          <p>What the computer does not have, it does not show: no brightness slider on a desktop without one, no Bluetooth tile without Bluetooth.</p>
+        </div>
+        <div>
+          <h3>Go back</h3>
+          <p>It takes the place of elementary's Quick Settings icon, which comes back when this is removed:</p>
+          <pre><code>sudo apt remove pantheon-control-center</code></pre>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <p><a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">arsfeld/nixos, wingpanel-indicator-control-center</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

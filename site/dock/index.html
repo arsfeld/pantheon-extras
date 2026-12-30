@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dock · pantheon-extras</title>
+<meta name="description" content="elementary's dock with folder stacks and zoom, for elementary OS 8.">
+<link rel="icon" type="image/svg+xml" href="../icons/dock.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
+    <nav>
+      <a href="../">All extras</a>
+      <a href="../#install">Install</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <img src="../icons/dock.svg" width="144" height="144" alt="">
+      <h1>Dock</h1>
+      <p class="lead">elementary's own dock, with folders you can fan open and icons that grow under the pointer.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s dock</pre>
+      </div>
+      <p class="package">Package <code>pantheon-dock</code><span data-version="pantheon-dock"></span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="features">
+        <div class="feature">
+          <figure>
+            <div class="shot"><img src="../screenshots/desktop.webp" width="1920" height="1080"
+              alt="An elementary OS desktop: the dock along the bottom, with a Downloads stack fanned open above it, newest file nearest the dock."></div>
+          </figure>
+        </div>
+        <div class="feature wide">
+          <div>
+            <h3>Folder stacks</h3>
+            <p>Drag a folder from Files onto the dock to add it as a stack. It opens as a fan, newest file nearest the dock.</p>
+            <p>Right-click it to change the view or the sort order, or to remove it.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/dock-fan.webp" width="760" height="560" loading="lazy"
+              alt="A Downloads stack fanned open above the dock, each file with its name and icon, and Open in Files at the top."></div>
+          </figure>
+        </div>
+        <div class="feature wide flip">
+          <div>
+            <h3>Applications grid</h3>
+            <p>The Applications stack shows installed apps and app folders as a grid. Any stack can be a grid or a fan.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/dock-grid.webp" width="860" height="600" loading="lazy"
+              alt="The Applications stack open as a grid popover of app icons above the dock, with Games and System folders in the last row."></div>
+          </figure>
+        </div>
+        <div class="feature wide">
+          <div>
+            <h3>Zoom</h3>
+            <p>Icons near the pointer grow, redrawn from the icon theme at the larger size, so they stay sharp.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/dock-zoom.webp" width="1060" height="170" loading="lazy"
+              alt="The dock with the Music and Photos icons magnified under the pointer, their neighbours growing less and spreading apart."></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <h3>Settings</h3>
+          <p>Zoom is on by default. To change its size, or turn it off:</p>
+          <pre><code>gsettings set io.elementary.dock zoom-size 84
+gsettings set io.elementary.dock zoom-enabled false</code></pre>
+        </div>
+        <div>
+          <h3>Go back</h3>
+          <p>It replaces <code>io.elementary.dock</code>. To have elementary's again:</p>
+          <pre><code>sudo apt install io.elementary.dock</code></pre>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <p><a href="https://github.com/arsfeld/elementary-dock">arsfeld/elementary-dock</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

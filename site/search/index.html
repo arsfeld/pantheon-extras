@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search · pantheon-extras</title>
+<meta name="description" content="A launcher with clipboard history for elementary OS 8.">
+<link rel="icon" type="image/svg+xml" href="../icons/search.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icons/blueberry.svg" width="28" height="28" alt="">pantheon-extras</a>
+    <nav>
+      <a href="../">All extras</a>
+      <a href="../#install">Install</a>
+      <a href="https://github.com/arsfeld/pantheon-extras">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <img src="../icons/search.svg" width="144" height="144" alt="">
+      <h1>Search</h1>
+      <p class="lead">One window to find anything, after macOS' Spotlight, and to get back what you copied.</p>
+      <div class="term">
+        <div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre>wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh -s search</pre>
+      </div>
+      <p class="package">Package <code>pantheon-search</code><span data-version="pantheon-search"></span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="features">
+        <div class="feature wide">
+          <div>
+            <h3>Find and open</h3>
+            <p>Apps, open windows, files, settings and session actions such as locking, all by typing. It does sums and conversions too.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/search-results.webp" width="800" height="410"
+              alt="Typing "term" in Search: Terminal as the top hit, other matching apps, and an offer to search the web."></div>
+          </figure>
+        </div>
+        <div class="feature wide flip">
+          <div>
+            <h3>Clipboard history</h3>
+            <p>Text, links, colors, images and files you copied, with a preview. Enter pastes into the app you were in.</p>
+            <p>The history is kept in memory only, for 8 hours unless you choose otherwise, and leaves out what a password manager marks as secret.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/search.webp" width="800" height="620" loading="lazy"
+              alt="The clipboard history: a list of copied text, a file, an image, a color and a link, with a preview of the selected image."></div>
+          </figure>
+        </div>
+        <div class="feature wide">
+          <div>
+            <h3>Every app</h3>
+            <p>With nothing typed, it is the Applications menu: every app in a grid.</p>
+          </div>
+          <figure>
+            <div class="shot"><img src="../screenshots/search-apps.webp" width="800" height="570" loading="lazy"
+              alt="Search with nothing typed: a grid of all installed apps."></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="notes">
+        <div>
+          <h3>Keys</h3>
+          <table>
+            <tr><td><kbd>Super</kbd></td><td>Open Search, with a tap</td></tr>
+            <tr><td><kbd>Super</kbd> + <kbd>V</kbd></td><td>Clipboard history</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Go back</h3>
+          <p>It takes the place of elementary's Applications menu, which comes back when this is removed:</p>
+          <pre><code>sudo apt remove pantheon-search</code></pre>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <p><a href="https://github.com/arsfeld/nixos/tree/master/packages/pantheon-search">arsfeld/nixos, pantheon-search</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Experimental, and not affiliated with elementary or Ghostty.</div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

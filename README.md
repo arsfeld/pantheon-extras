@@ -26,14 +26,12 @@ An apt repository for elementary OS 8 (noble, amd64), served at
 ## Install
 
 ```sh
-sudo curl -fsSLo /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.io/pantheon-extras/pantheon-extras.gpg
-echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" \
-  | sudo tee /etc/apt/sources.list.d/pantheon-extras.list
-sudo apt update
-sudo apt install pantheon-dock pantheon-paper pantheon-terminal-ghostty pantheon-control-center
+wget -qO- https://arsfeld.github.io/pantheon-extras/install.sh | sh
 ```
 
-The dock, tiling and Control Center take effect at the next login.
+`site/install.sh` adds this repository and its key, then installs what you choose. To skip the
+question, name them: `… | sh -s dock tiling control-center power search stats terminal`. Log out
+and back in when it is done. The page has the commands for adding the repository by hand.
 
 The packages were called `io.elementary.dock-extras`, `io.elementary.terminal-ghostty` and
 `wingpanel-indicator-control-center` until 2026-12-30. Those names are now empty packages that
@@ -59,12 +57,20 @@ publish a new build sooner, `gh workflow run publish -R arsfeld/pantheon-extras`
    and checks that each package replaced or installed what it should.
 
 Polling keeps every credential in this repo. Sources are listed in `sources`;
-the page, screenshots and key are in `site/`. The page reads package versions
-from the repo's `Packages` index, so it needs no edit for a new build.
+the site and key are in `site/`. Its pages read package versions
+from the repo's `Packages` index, so they need no edit for a new build.
+
+## The site
+
+Plain files, no build step. `site/index.html` is the collection and the installer's picker, and
+each extra has its own page, `site/<name>/index.html`. To add one: its page, an icon in
+`site/icons/`, its card and its checkbox in `site/index.html`, its line and package name in
+`site/install.sh`, and the `verify` job. A card's `id` sends links from the old one-page site,
+such as `#search`, to its page.
 
 Screenshots in `site/screenshots/` come from a private headless Gala with the
 packaged dock and Terminal, using the dock's `DOCK_ZOOM_AT` and
-`DOCK_STACKS_OPEN` test hooks. The tiling section has none yet.
+`DOCK_STACKS_OPEN` test hooks. The tiling page has a drawing instead.
 Run the dock there with `GDK_DEBUG=no-portals`: otherwise GTK takes the icon
 theme from the settings portal, which answers Adwaita, not the session's
 `elementary`, and Terminal's `utilities-terminal` falls back to a white
