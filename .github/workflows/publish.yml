@@ -102,6 +102,7 @@ jobs:
           apt-get install -y io.elementary.dock
           apt-get install -y io.elementary.dock-extras
           apt-get install -y pantheon-paper
+          apt-get install -y wingpanel-indicator-control-center
       - name: Check the result
         run: |
           set -x
@@ -130,3 +131,8 @@ jobs:
           if ldd "$plugin" | grep 'not found'; then exit 1; fi
           gsettings list-keys io.github.arsfeld.paper.keybindings | grep -qx focus-left
           test "$(XDG_CURRENT_DESKTOP=Pantheon gsettings get org.gnome.desktop.wm.keybindings switch-to-workspace-left)" = "['<Control><Super>Left']"
+          # The Control Center, where Wingpanel loads indicators, and linked. Its
+          # own CI also checks that Wingpanel loads it.
+          indicator=/usr/lib/x86_64-linux-gnu/wingpanel/libcontrol-center-indicator.so
+          test -f "$indicator"
+          if ldd "$indicator" | grep 'not found'; then exit 1; fi

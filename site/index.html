@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pantheon-extras</title>
-<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, and elementary Terminal on Ghostty's terminal engine.">
+<meta name="description" content="A signed apt repository for elementary OS 8: elementary's dock with folder stacks and zoom, PaperWM-style scrolling tiling, a Control Center in the top bar, and elementary Terminal on Ghostty's terminal engine.">
 <meta name="color-scheme" content="light dark">
 <style>
   /* elementary's palette: https://elementary.io/brand#color */
@@ -184,6 +184,7 @@
     <nav>
       <a href="#dock">Dock</a>
       <a href="#tiling">Tiling</a>
+      <a class="optional" href="#control-center">Control Center</a>
       <a href="#terminal">Terminal</a>
       <a href="#install">Install</a>
       <a class="optional" href="https://github.com/arsfeld/pantheon-extras">Source</a>
@@ -291,7 +292,27 @@ Super+Shift+F       float</code></pre>
     </div>
   </section>
 
-  <section id="terminal" class="alt">
+  <section id="control-center" class="alt">
+    <div class="wrap">
+      <div class="feature wide">
+        <div class="text">
+          <div class="package-head" style="justify-content:flex-start"><span class="pkg">wingpanel-indicator-control-center</span><span class="version" data-pkg="wingpanel-indicator-control-center"></span></div>
+          <h2>Control Center</h2>
+          <p style="margin-top:16px">One popover in the top bar, after macOS' Control Center and GNOME's Quick Settings: Wi-Fi,
+            Bluetooth, power mode, Do Not Disturb, dark style, Night Light, keep awake and microphone tiles,
+            brightness and volume sliders, the media player and the session buttons.</p>
+          <p>It takes the place of elementary's Quick Settings icon, which comes back when the package is removed.
+            What the computer does not have, it does not show.</p>
+        </div>
+        <figure>
+          <div class="shot"><img src="screenshots/control-center.webp" width="800" height="510" loading="lazy"
+            alt="The Control Center popover in light and dark style: eight tiles, three sliders, a media player, and settings, lock and power buttons."></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="terminal">
     <div class="wrap">
       <div class="section-head">
         <div class="package-head"><span class="pkg">io.elementary.terminal-ghostty</span><span class="version" data-pkg="io.elementary.terminal-ghostty"></span></div>
@@ -310,7 +331,7 @@ Super+Shift+F       float</code></pre>
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="wrap">
       <div class="section-head">
         <div class="package-head">
@@ -329,7 +350,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
     </div>
   </section>
 
-  <section id="install" class="alt">
+  <section id="install">
     <div class="wrap">
       <div class="section-head">
         <h2>Install</h2>
@@ -352,12 +373,13 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
         <div class="step">
           <div>
             <h3>Install packages</h3>
-            <p>The dock and tiling take effect at your next login.</p>
+            <p>The dock, tiling and Control Center take effect at your next login.</p>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="pkgs">Copy</button></div>
 <pre id="pkgs"><span class="p">$ </span>sudo apt install io.elementary.dock-extras
 <span class="p">$ </span>sudo apt install pantheon-paper
-<span class="p">$ </span>sudo apt install io.elementary.terminal-ghostty</pre>
+<span class="p">$ </span>sudo apt install io.elementary.terminal-ghostty
+<span class="p">$ </span>sudo apt install wingpanel-indicator-control-center</pre>
             </div>
           </div>
         </div>
@@ -368,7 +390,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="back">Copy</button></div>
 <pre id="back"><span class="p">$ </span>sudo apt install io.elementary.dock io.elementary.terminal
-<span class="p">$ </span>sudo apt remove pantheon-paper</pre>
+<span class="p">$ </span>sudo apt remove pantheon-paper wingpanel-indicator-control-center</pre>
             </div>
           </div>
         </div>
@@ -386,6 +408,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
           <p>Built by each project's CI in elementary's OS 8 container
             (<a href="https://github.com/arsfeld/elementary-dock">elementary-dock</a>,
             <a href="https://github.com/arsfeld/pantheon-paper">pantheon-paper</a>,
+            <a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">wingpanel-indicator-control-center</a>,
             <a href="https://github.com/arsfeld/elementary-terminal">elementary-terminal</a>,
             <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>). Each publish is test-installed
             in a clean container.</p>

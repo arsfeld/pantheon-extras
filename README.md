@@ -9,6 +9,8 @@ An apt repository for elementary OS 8 (noble, amd64), served at
   PaperWM-style scrolling tiling as a Gala plugin. Moves workspace switching to Ctrl+Super+Left/Right.
 - `io.elementary.terminal-ghostty`, from [arsfeld/elementary-terminal](https://github.com/arsfeld/elementary-terminal)
   (branch `libghostty-gtk`): elementary Terminal on libghostty. Replaces `io.elementary.terminal`.
+- `wingpanel-indicator-control-center`, from [arsfeld/nixos](https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center):
+  a Control Center in the top bar, after macOS' and GNOME's. Takes the place of elementary's Quick Settings icon.
 - `libghostty-gtk-1-0` and `libghostty-gtk-dev`, from [arsfeld/libghostty-gtk](https://github.com/arsfeld/libghostty-gtk):
   the GTK 4 terminal widget Terminal uses.
 
@@ -19,10 +21,10 @@ sudo curl -fsSLo /usr/share/keyrings/pantheon-extras.gpg https://arsfeld.github.
 echo "deb [signed-by=/usr/share/keyrings/pantheon-extras.gpg] https://arsfeld.github.io/pantheon-extras noble main" \
   | sudo tee /etc/apt/sources.list.d/pantheon-extras.list
 sudo apt update
-sudo apt install io.elementary.dock-extras pantheon-paper io.elementary.terminal-ghostty
+sudo apt install io.elementary.dock-extras pantheon-paper io.elementary.terminal-ghostty wingpanel-indicator-control-center
 ```
 
-The dock and tiling take effect at the next login.
+The dock, tiling and Control Center take effect at the next login.
 
 Signing key: `arsfeld apt <alex@rosenfeld.one>`, RSA 4096,
 fingerprint `4D10 1C42 0595 DC60 79F4 E577 0D5C 3479 3F4F 06A7`.
