@@ -99,31 +99,6 @@ Description: elementary's dock with folder stacks and zoom
 
 Package: io.elementary.terminal-ghostty
 Architecture: amd64
-Version: 8.1.0+ghostty.git20261107154426.854ef145
-Priority: optional
-Section: x11
-Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
-Installed-Size: 1147
-Provides: io.elementary.terminal, x-terminal-emulator
-Depends: dconf-gsettings-backend | gsettings-backend, libadwaita-1-0 (>= 1.5.0), libc6 (>= 2.34), libgee-0.8-2 (>= 0.8.3), libghostty-gtk-1-0 (>= 0.1.0+git20261107160608.0256e805), libglib2.0-0t64 (>= 2.72.0), libgranite7 (>= 7.7.0), libgtk-4-1 (>= 4.12.0), libpango-1.0-0 (>= 1.14.0)
-Conflicts: io.elementary.terminal, pantheon-terminal
-Replaces: io.elementary.terminal, pantheon-terminal
-Filename: pool/main/elementary-terminal/io.elementary.terminal-ghostty_8.1.0+ghostty.git20261107154426.854ef145_amd64.deb
-Size: 159640
-MD5sum: 7553eb6bd9115c3d74797a93e6a40219
-SHA1: aeae5f00fdb745574e5ab87c4d2ac16e533302f0
-SHA256: 39b7b2fca236331f1e30244c2b4fd19d59d0b73aa1d0b1633618928fb70a1451
-SHA512: 1d2d7c53b8ddaebd6ff85b48b52c47b0dd67a8dddfc3310f7e3bba16ed0e4cc0349c1ccd4174f156e8021ac81e71aaa6cc335342270d1951d2d8dd6cc1a248d8
-Homepage: https://github.com/arsfeld/elementary-terminal
-Description: elementary Terminal on Ghostty's terminal engine
- elementary's Terminal with VTE replaced by libghostty-gtk, a GTK4 terminal
- widget on libghostty-vt, Ghostty's terminal engine. The app is elementary's;
- the engine underneath is Ghostty's.
- .
- It replaces io.elementary.terminal, and satisfies what depends on it.
-
-Package: io.elementary.terminal-ghostty
-Architecture: amd64
 Version: 8.1.0+ghostty.git20261107161601.16244842
 Priority: optional
 Section: x11
@@ -171,6 +146,26 @@ Description: elementary Terminal on Ghostty's terminal engine
  the engine underneath is Ghostty's.
  .
  It replaces io.elementary.terminal, and satisfies what depends on it.
+
+Package: io.elementary.terminal-ghostty
+Architecture: all
+Version: 8.1.0+ghostty.git20261230192211.d13dfefc
+Priority: optional
+Section: oldlibs
+Source: pantheon-terminal-ghostty
+Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
+Installed-Size: 11
+Depends: pantheon-terminal-ghostty (>= 8.1.0+ghostty.git20261230192211.d13dfefc)
+Filename: pool/main/elementary-terminal/io.elementary.terminal-ghostty_8.1.0+ghostty.git20261230192211.d13dfefc_all.deb
+Size: 2822
+MD5sum: ea53af4d93ea6446f784214ba4f81347
+SHA1: c4435eba6b876f49dee8dddb5df68948cd62c6bb
+SHA256: 3293ead3c49da2fe86f51d32c5786ae0da7e2ac1bf1f72ac6eb6c58c069a584b
+SHA512: e95d1dafb89c69f01645bd391bf571a94880fef2a9f8da1efbd49565b5c6b895d180d683b7a24388381296a72802fc09b18946cf9b1c85f9e090be657ae150c3
+Homepage: https://github.com/arsfeld/elementary-terminal
+Description: transitional package for pantheon-terminal-ghostty
+ The package is now called pantheon-terminal-ghostty. This one only pulls it in, and can be
+ removed.
 
 Package: pantheon-terminal-ghostty
 Architecture: amd64
