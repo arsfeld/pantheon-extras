@@ -211,7 +211,7 @@
   <section id="dock" class="alt">
     <div class="wrap">
       <div class="section-head">
-        <div class="package-head"><span class="pkg">io.elementary.dock-extras</span><span class="version" data-pkg="io.elementary.dock-extras"></span></div>
+        <div class="package-head"><span class="pkg">pantheon-dock</span><span class="version" data-pkg="pantheon-dock"></span></div>
         <h2>Dock</h2>
         <p>elementary's dock with folder stacks and zoom. Replaces <code>io.elementary.dock</code>.</p>
       </div>
@@ -296,7 +296,7 @@ Super+Shift+F       float</code></pre>
     <div class="wrap">
       <div class="feature wide">
         <div class="text">
-          <div class="package-head" style="justify-content:flex-start"><span class="pkg">wingpanel-indicator-control-center</span><span class="version" data-pkg="wingpanel-indicator-control-center"></span></div>
+          <div class="package-head" style="justify-content:flex-start"><span class="pkg">pantheon-control-center</span><span class="version" data-pkg="pantheon-control-center"></span></div>
           <h2>Control Center</h2>
           <p style="margin-top:16px">One popover in the top bar, after macOS' Control Center and GNOME's Quick Settings: Wi-Fi,
             Bluetooth, power mode, Do Not Disturb, dark style, Night Light, keep awake and microphone tiles,
@@ -315,7 +315,7 @@ Super+Shift+F       float</code></pre>
   <section id="terminal">
     <div class="wrap">
       <div class="section-head">
-        <div class="package-head"><span class="pkg">io.elementary.terminal-ghostty</span><span class="version" data-pkg="io.elementary.terminal-ghostty"></span></div>
+        <div class="package-head"><span class="pkg">pantheon-terminal-ghostty</span><span class="version" data-pkg="pantheon-terminal-ghostty"></span></div>
         <h2>Terminal</h2>
         <p>elementary Terminal with VTE swapped for <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>,
           a GTK 4 widget on <a href="https://lib.ghostty.org/">libghostty-vt</a>. Replaces
@@ -376,10 +376,10 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             <p>The dock, tiling and Control Center take effect at your next login.</p>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="pkgs">Copy</button></div>
-<pre id="pkgs"><span class="p">$ </span>sudo apt install io.elementary.dock-extras
+<pre id="pkgs"><span class="p">$ </span>sudo apt install pantheon-dock
 <span class="p">$ </span>sudo apt install pantheon-paper
-<span class="p">$ </span>sudo apt install io.elementary.terminal-ghostty
-<span class="p">$ </span>sudo apt install wingpanel-indicator-control-center</pre>
+<span class="p">$ </span>sudo apt install pantheon-terminal-ghostty
+<span class="p">$ </span>sudo apt install pantheon-control-center</pre>
             </div>
           </div>
         </div>
@@ -390,7 +390,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
             <div class="term">
               <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="back">Copy</button></div>
 <pre id="back"><span class="p">$ </span>sudo apt install io.elementary.dock io.elementary.terminal
-<span class="p">$ </span>sudo apt remove pantheon-paper wingpanel-indicator-control-center</pre>
+<span class="p">$ </span>sudo apt remove pantheon-paper pantheon-control-center</pre>
             </div>
           </div>
         </div>
@@ -408,7 +408,7 @@ pkg-config --cflags --libs ghostty-gtk-1</code></pre>
           <p>Built by each project's CI in elementary's OS 8 container
             (<a href="https://github.com/arsfeld/elementary-dock">elementary-dock</a>,
             <a href="https://github.com/arsfeld/pantheon-paper">pantheon-paper</a>,
-            <a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">wingpanel-indicator-control-center</a>,
+            <a href="https://github.com/arsfeld/nixos/tree/master/packages/wingpanel-indicator-control-center">pantheon-control-center</a>,
             <a href="https://github.com/arsfeld/elementary-terminal">elementary-terminal</a>,
             <a href="https://github.com/arsfeld/libghostty-gtk">libghostty-gtk</a>). Each publish is test-installed
             in a clean container.</p>
