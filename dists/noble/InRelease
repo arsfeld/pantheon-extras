@@ -4,44 +4,44 @@ Hash: SHA512
 Architectures: amd64
 Codename: noble
 Components: main
-Date: Wed, 30 Dec 2026 21:37:00 +0000
+Date: Wed, 30 Dec 2026 21:41:38 +0000
 Description: The elementary dock with extras, PaperWM-style tiling, a Control Center, a launcher with clipboard history, power and system statistics and elementary Terminal on libghostty-gtk, for elementary OS 8
 Label: pantheon-extras
 Origin: arsfeld
 Suite: noble
 MD5Sum:
- 05194cbc789c1cb6144dc22b6c00ca93             2126 Release
+ 0c2a449aa872807e6e083a7b66103c41             2126 Release
  1f60a4569ec5df0d36d76e8e3aba2aa8            38233 main/binary-amd64/Packages
  81ba675d9b61238d096e6c413c2a50ad             8669 main/binary-amd64/Packages.gz
  b6ba381aedd6eaa9f90249ba292110d9             7852 main/binary-amd64/Packages.xz
 SHA1:
- 8d4ce615edede8183fc22505e7749ab8994832bf             2126 Release
+ d732c15aa94e64fb2affcac7b1d210a0a8f3409f             2126 Release
  8feadc60e21dcaeeae4827da91d9243192d86a50            38233 main/binary-amd64/Packages
  ed9dd65d1ed7c5a374d120212337bb47755aa9d1             8669 main/binary-amd64/Packages.gz
  2b672ac739ce4af4e216b1e17ddf0c417b315301             7852 main/binary-amd64/Packages.xz
 SHA256:
- f82494cfe47e9f7466fbb8699f52f3831191531292ca6b501803d219c8df4def             2126 Release
+ 886636d615a9d4b2f01dd3ae7a509027d6933d77517bf7cfec1abc4e655367c4             2126 Release
  95a598aef16120622b1177c6a3b453a14062cfe8e8d57c5e8b6be5585f2f18a4            38233 main/binary-amd64/Packages
  e4305ac9d598b12112012b4b8b8f01f0bd116a000555ed9875330466a8d24672             8669 main/binary-amd64/Packages.gz
  b1a225c933fe5ddf83bf69b32457fda27ea106b64234a10862c0d02f8623a772             7852 main/binary-amd64/Packages.xz
 SHA512:
- 493b385cb6055f274e9bfd44bdd10dc5c3ba581c40bed2cf96d1d944b0ccc792c478726b5240a5124624dc157f3c0ef2b20d966c38d0202cd12f04ba1e815a7a             2126 Release
+ 0f405d17d1ce2337c506a9f9e931e4203844b4381fc4e2c78e45ac97fb60d8c7411a416741f4f92ca7493796b315ed6abf2645a48fd1b0e08b1de0599ad82e6c             2126 Release
  368314a05441eecedc6e2074fcddf12a5e54d6151515a146593dbb770dddba5192bb7ac7aad408a44deb7986be025cf84cbcee33c5de4f8ad1314d77102b4571            38233 main/binary-amd64/Packages
  5157665e336c67a2f09e357e867f968cc2ef43cdd67d0aaab4738042f5a5489b13660a39d1095edb79aa42b67591c7d55fbba1ae2895954466564e41a5a291ac             8669 main/binary-amd64/Packages.gz
  ffc6af2f3e16a3b4bddbfa37c8427386fd30b63288447cae104a5a4cf7018aa9c5d540fabd01323c2129f1cf4edcc31b67c781fc650952aa65f10c3c730b24ec             7852 main/binary-amd64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEETRAcQgWV3GB59OV3DVw0eT9PBqcFAms1eXwACgkQDVw0eT9P
-Bqf8HBAAloQwPS5C0bDkpwiRJu/Oj9kXjXGrxleWMHGBcLs7yy5s6Tko/K05miFY
-O6Tm+OZjhbGxM4dpPBglot7wfB7BYAD2Pni5WOCoOvJqnbpWeIBKKNbCSsF2Fibg
-tSNaGz1T4vf9DkG5XvpSbCAliZ5WwnuRQSl3tD8L+aFr+4G+W2QxNr1QlQHAcVo+
-VMSxZqbWdybWUdJq5tHCXb0r8EAU9BCrXg+YcLUkZrbU7lSmZ1s6M4uSZDY49/Xm
-jnbjJGXEWa7eIRaV3q6rhzVJAW/PB+7uFB7c4xwBlhZBc+5IAKAL1nTtVwLzvMGR
-q0jxdJs4a3cLY+TXB7kqCGgjnu2RQgCOa+BycH0VDzzqvcRPNr2Rh4YUU9MTOoYl
-fTtMUPmGxnHmDu8gCrvXhNGXu4jjn1ay8nVpgAULYJDJpOxCZ5Hy15Rht3vdJ8hg
-qB+Z8rwwTbOlbshgdMNGQvllgFHReSQAyLQDDgoIrQM0j4BtGRmL4ujJXVRUqU6a
-uf8SrdCJ4HD3ahJbK6HrTzU4n6rhgHR7Wximzn6a5cEIvLuaSwl8GumZrw7LMPSX
-z+zroGh1+m24gSXMQS1pXvWRzxsWysGU6wDH6osAeMMITp0PgHg62yIUBlE/5BOF
-UXQouJn4KoW5CUZLJmMVCv6qB6SbA2+Cks9TJ4ywQ6wpwerx5D0=
-=Ee6f
+iQIzBAEBCgAdFiEETRAcQgWV3GB59OV3DVw0eT9PBqcFAms1epIACgkQDVw0eT9P
+BqdUWA/+J7umw08qqFAhyNsrHkC4oR5HxPIjjA+PZVxNpfzrHj+1bNhU3axI/TKO
+tG1hPa0GVGTGGuf9m2ho2m5LN5++v1AZNABLAT5yC5VnVqKngYGm+bd84FADECgk
+KD/M2MCHSyY4pWJb4U/HFkj/UzfQB5VcdFwI0pWpeEeSkxnNCiUic0a1I/LDgCkW
+2J0k8eHvi3Lt529pMqPrpN7wfzN6IwjH6zf+iNG4Pg3EPb5b5OURWN95ZXTbbptY
+rQy/D+T/BP1zUlWN87xjKL+STD+vUVu6ra7myLq4HM8HY3uTXrHOXvAZkErLEQSD
+PDXs7Z/6nfCwU8uFDCKKelX9V3sJsjcliIaVehQh/IZrtcAZffuwMANUtOXDpQXm
+EewKQkmbsruOmxat1swcAQsRtxJi+oBsGmJQ3DDSXYTTE2/HmCA1wKmbFlxwXjXO
+u8ip4ZjG6EUk/Nx4AGfDOr+F8k03fV20kKo85WaMdWDeut19MPvBlWu6TIkRiddU
+My3sr1YN1I+1HcGqcXVnNV618Fk8xSPHWKPxie8nQ3rz06+DsjKByq5t8FQSq69m
+E9Ml3iuyB1fu1fmajJ11LsP5V3FOI/hAYTCb1mJfpwyQPt6HEXp3FlB2hGbGMgfY
+q4jHFkhlHaMYYTDedpAuB4m2nW3J5iUD2pkacbctGu4D8pHSvj4=
+=NSKG
 -----END PGP SIGNATURE-----
