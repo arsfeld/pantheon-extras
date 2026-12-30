@@ -399,6 +399,30 @@ Description: power indicator for Pantheon's top bar, with statistics
  not report, it does not show. Wingpanel loads indicators at startup, so log
  out and back in after installing.
 
+Package: pantheon-stats
+Architecture: amd64
+Version: 0.1.0+git20261230201931.57e884e2
+Priority: optional
+Section: x11
+Maintainer: Alexandre Rosenfeld <alex@rosenfeld.one>
+Installed-Size: 329
+Depends: io.elementary.wingpanel, dconf-gsettings-backend | gsettings-backend, libc6 (>= 2.34), libcairo2 (>= 1.2.4), libglib2.0-0t64 (>= 2.44.0), libgranite7 (>= 7.2.0), libgtk-3-0t64 (>= 3.16.2), libgtk-4-1 (>= 4.9.2), libpango-1.0-0 (>= 1.37.2), libpangocairo-1.0-0 (>= 1.14.0), libwingpanel3
+Filename: pool/main/nixos/pantheon-stats_0.1.0+git20261230201931.57e884e2_amd64.deb
+Size: 84400
+MD5sum: 8cc9d041b1a69de1a1724370f3999ff4
+SHA1: a81dba0c703e1e5ffc07377112832c47f8a2e278
+SHA256: 78acfb5343d827da04f74a443b431fe7f433aa82c766541e17e0fa222193c632
+SHA512: 18c1aa9414a265f4817507b20d9170daeb0f6108fd76846b76bab7af46c317075ffa1dc208e894d629a0fdba3d235213ecc19fedc7f3ecfb6859b2b993aad85a
+Homepage: https://github.com/arsfeld/nixos/tree/master/packages/pantheon-stats
+Description: system statistics in Pantheon's top bar
+ The processor, memory and network in the top bar, after macOS' Stats. Each is
+ shown with the widgets you choose, such as a number, a chart, bars or a ring,
+ and opens a popover with its history, details and the busiest or largest apps.
+ The Stats app shows the same at full size and is where to choose.
+ .
+ Wingpanel loads indicators at startup, so log out and back in after
+ installing.
+
 Package: wingpanel-indicator-control-center
 Architecture: amd64
 Version: 0.1.0+git20261230190739.4acb82eb

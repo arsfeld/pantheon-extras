@@ -1,28 +1,28 @@
 Architectures: amd64
 Codename: noble
 Components: main
-Date: Wed, 30 Dec 2026 20:02:37 +0000
-Description: The elementary dock with extras, PaperWM-style tiling, a Control Center, power statistics and elementary Terminal on libghostty-gtk, for elementary OS 8
+Date: Wed, 30 Dec 2026 20:22:52 +0000
+Description: The elementary dock with extras, PaperWM-style tiling, a Control Center, power and system statistics and elementary Terminal on libghostty-gtk, for elementary OS 8
 Label: pantheon-extras
 Origin: arsfeld
 Suite: noble
 MD5Sum:
- e1b344abcfb743cf21ce61e4f7dcddd4             2080 Release
- f6c210767c29c5f3e2eb820936dab27f            30404 main/binary-amd64/Packages
- 2269e6c53bb05a03add3f77563c1a2e7             7145 main/binary-amd64/Packages.gz
- 5a5b556367eb3454b1497ef25c49d924             6544 main/binary-amd64/Packages.xz
+ 3c64dc5592f473f48536e3b7fc74adf5             2080 Release
+ e8258218c2300e7d5e8675ae77554136            31808 main/binary-amd64/Packages
+ 2e41f1e65a865b387dbfa5071c0f5f4a             7566 main/binary-amd64/Packages.gz
+ e5a081b74915fde74d3b7e1f11decd43             6908 main/binary-amd64/Packages.xz
 SHA1:
- 8b42ae457f51f14c02b0dc2393d297089e096152             2080 Release
- 41dcc7bc88e23d4924480ad86f28888af02ff31b            30404 main/binary-amd64/Packages
- ff714353554354b9d061de721f463206cb0595f7             7145 main/binary-amd64/Packages.gz
- 6ed1befbec6e2825d8f99cc4fabb3bf5d09bf038             6544 main/binary-amd64/Packages.xz
+ 6df08f514acc723deae27b8b0c70e1aaff99d2e5             2080 Release
+ 238a1a3f4c9c2eb9873a6a59d653992a2c6a4b19            31808 main/binary-amd64/Packages
+ a977eab40b2fb6090d42c35f59a4fbd522cee82f             7566 main/binary-amd64/Packages.gz
+ 7e5c9a030d7de985fe60e7885f79514712077f72             6908 main/binary-amd64/Packages.xz
 SHA256:
- cacdf4140aa1bda572d7d8fc6f6d62ef259a04bf1c7b8d1f90b9f9f78be3e429             2080 Release
- 96d5e682c31effe222c5b930bebee33f6afcf7162cf7cbbb09f48e2d259abcad            30404 main/binary-amd64/Packages
- ac41b4bd0f8cbde64f6f118d5f12cd29d79d10fe7adf86a589fc0b704b6aef8e             7145 main/binary-amd64/Packages.gz
- 35011d028a48d89a3c6c59a2c692e3ed09befe091546cbbbb0bb9a2ed371b9dd             6544 main/binary-amd64/Packages.xz
+ 29bc81b11300f917d3c57811bce9dd3db790ea03131943cb9d8bfc2633cb4bb1             2080 Release
+ 4ad3f585d7ed99fa0074c976e6711a4bc44c762f48ba8ccca828c72b248e5cfa            31808 main/binary-amd64/Packages
+ 11392b9177ffe0ca1f76bb187becdb023100f5a7f38773b3a59a06f446de909a             7566 main/binary-amd64/Packages.gz
+ aba160901ae523ee524266c4bd59c66bab6d8d2029f4a972d52745849d4699d2             6908 main/binary-amd64/Packages.xz
 SHA512:
- 074ca6c4d897aa7d45af07c8b811754bbce7c2b69b2485c6bca8b4a72cfe96a7629f0d7c47bddf66bea6c14a355e97d89dd45f723cf0c3054c987a7c2f4c4de2             2080 Release
- 166c80af6d2ec605c9329b6d8d37810b110ad683383f422085de5fcf49433dac6e5445af00c372e31f45e6d03cd367972b85f21d35d65e634b117b4e882af57c            30404 main/binary-amd64/Packages
- 976b2662a7c736089968c31fc993a52a6242ce1fb431d1aba63fa4893ca30f72859ebe4c2a228c7ae4181518d9e7ebdda98b76057eb7c987a8872a141597b421             7145 main/binary-amd64/Packages.gz
- 5e862564a96f14bd5e4bb33851587b5be2fa1a06ebb80fe1f9a3b41c08ef80a1fdb28482f3b105ff3c0176985b40303e2c1bf88ce4e93c67eb892b67ebdeb3ef             6544 main/binary-amd64/Packages.xz
+ 089a51fcad2f80b0ffee85b0d9592cffd29539dcccd87c1ad5d8db434b63a2bc58b420e7f62cc8893dad04b46b9924cfb3d9c524d0b38bd12b816ba6d82f0ebe             2080 Release
+ ac2cf6dfca4cd2fe93c4983cf22e1d2ebc76c73b84c0a8a783aa970242a042bfefbe96025256b42a27ddef72f0522b083d50e06f690b232a5f61ea5c1f35d094            31808 main/binary-amd64/Packages
+ 322212fdd8ad26db7648879c8b4bfe1715e042b04d9cf706e50fae8343dc8ab3f75f4b6902a83887b38bf8b5e74116d9ee384673b638e175fd125aa09abbcea0             7566 main/binary-amd64/Packages.gz
+ 2ad509ac2bf5b5d955098a2dc014364c35a57d87e100ff5cbe5f2425ebbaab237630cffcc3cef10acc8160ab60a3f403858cb67cc91edb6ecc38112842b79fc6             6908 main/binary-amd64/Packages.xz
